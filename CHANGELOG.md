@@ -2,6 +2,17 @@
 
 Entries mention result files under `results/` from our November 2026 runs. Those files aren't in this repository.
 
+## v0.2.7 (18 November 2026)
+
+### Security
+
+* **pg8000 is pinned at 1.31.5** (was 1.31.2) in `app/orders_api/Dockerfile`, for CVE-2025-61385
+  (GHSA-wq2g-r956-j8cc, HIGH), which the security review's Trivy scan of the orders-api image found. The flaw is SQL
+  injection through `pg8000.native.literal`. orders-api doesn't call it (its queries are fixed SQL with no
+  parameters), so behaviour doesn't change. 1.31.5 has the same requirements as 1.31.2 (`python-dateutil>=2.8.2`,
+  `scramp>=1.4.5`), so the `scramp==1.4.5` pin stays; pg8000 1.31.6 would need scramp 1.5.0. The offline tests don't
+  exercise the database driver, so the next deployment is the first run of 1.31.5 against Aurora. Still 218 tests.
+
 ## v0.2.6 (18 November 2026)
 
 ### Added
