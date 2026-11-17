@@ -13,11 +13,14 @@ Context values (cdk deploy -c key=value):
                         gameday-guardrail-error-rate-r1 so the existing guardrail alarm isn't replaced
   pricePerAgentSecond   optional, default "0.0083". Check the pricing page; used for reporting only
   agentSpaceRoleName    optional. If set, attaches policies/deny_fis_reads.json to that role
+  nag                   optional. true runs the cdk-nag AWS Solutions checks at synth (see stacks/nag.py); needs
+                        pip install -r cdk/requirements-nag.txt
 """
 import os
 
 import aws_cdk as cdk
 
+from stacks import nag
 from stacks.gameday_stack import GameDayStack
 from stacks.workload_stack import WorkloadStack
 
@@ -44,4 +47,6 @@ GameDayStack(
     agent_space_role_name=ctx("agentSpaceRoleName"),
 )
 cdk.Tags.of(app).add("project", "devops-agent-gameday")
+if nag.requested(ctx("nag")):
+    nag.enable(app)
 app.synth()

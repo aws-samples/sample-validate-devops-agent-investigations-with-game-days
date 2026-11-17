@@ -1,0 +1,3 @@
+# Optional: only for the cdk-nag check (cdk synth -c nag=true). Not needed to deploy or run the sample.
+# cdk-nag 3 needs aws-cdk-lib 2.257.0 or later. Pinned so the check gives the same results until you update it.
+cdk-nag==3.0.2

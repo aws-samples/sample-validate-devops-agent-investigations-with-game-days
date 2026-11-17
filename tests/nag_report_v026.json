@@ -1,0 +1,191 @@
+{
+ "AwsSolutions-DDB3": [
+  "GameDayRunner/Runs/Resource"
+ ],
+ "AwsSolutions-ECS2": [
+  "GameDayWorkload/LoadGenTask/Resource",
+  "GameDayWorkload/OrdersApiTask/Resource",
+  "GameDayWorkload/ReportingWorkerTask/Resource"
+ ],
+ "AwsSolutions-ELB2": [
+  "GameDayWorkload/OrdersApi/LB/Resource"
+ ],
+ "AwsSolutions-IAM4[Policy::arn:<AWS::Partition>:iam::aws:policy/AmazonSSMManagedInstanceCore]": [
+  "GameDayWorkload/FisManagedInstanceRole/Resource"
+ ],
+ "AwsSolutions-IAM4[Policy::arn:<AWS::Partition>:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]": [
+  "GameDayRunner/AlarmTriggerFn/ServiceRole/Resource",
+  "GameDayRunner/CheckRecoveryFn/ServiceRole/Resource",
+  "GameDayRunner/CheckValidityFn/ServiceRole/Resource",
+  "GameDayRunner/CleanupRunFn/ServiceRole/Resource",
+  "GameDayRunner/CollectEventsFn/ServiceRole/Resource",
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource",
+  "GameDayRunner/DeployBadConfigFn/ServiceRole/Resource",
+  "GameDayRunner/FinishRunFn/ServiceRole/Resource",
+  "GameDayRunner/ListenerFn/ServiceRole/Resource",
+  "GameDayRunner/PlanReplacementsFn/ServiceRole/Resource",
+  "GameDayRunner/PlanRoundFn/ServiceRole/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/Resource",
+  "GameDayRunner/SummarizeRoundFn/ServiceRole/Resource"
+ ],
+ "AwsSolutions-IAM5[Action::s3:Abort*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Action::s3:DeleteObject*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Action::s3:GetBucket*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Action::s3:GetObject*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Action::s3:List*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::*]": [
+  "GameDayRunner/AlarmTriggerFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/CheckRecoveryFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/CheckValidityFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/CleanupRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/CollectEventsFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/DeployBadConfigFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/FinishRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/FisExperimentRole/DefaultPolicy/Resource",
+  "GameDayRunner/ListenerFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PlanReplacementsFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PlanRoundFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/SummarizeRoundFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayWorkload/FisManagedInstanceRole/DefaultPolicy/Resource",
+  "GameDayWorkload/LoadGenTask/ExecutionRole/DefaultPolicy/Resource",
+  "GameDayWorkload/OrdersApiTask/ExecutionRole/DefaultPolicy/Resource",
+  "GameDayWorkload/OrdersApiTask/TaskRole/DefaultPolicy/Resource",
+  "GameDayWorkload/ReportingWorkerTask/ExecutionRole/DefaultPolicy/Resource",
+  "GameDayWorkload/ReportingWorkerTask/TaskRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<CheckRecoveryFnDA353FB0.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<CheckValidityFn97501347.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<CleanupRunFn90E81426.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<CollectEventsFnCE268F27.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<DeployBadConfigFn32C7D6A9.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<FinishRunFn11F65B08.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<JournalArchiveACD18464.Arn>/*]": [
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<PlanReplacementsFnD36228F5.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<PlanRoundFnE7605C2C.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<PrepareRunFnAE4AE1B7.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<Scenarios41900130.Arn>/*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<ScoreFn93DD6C82.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::<SummarizeRoundFn60B9B94A.Arn>:*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:bedrock:*::foundation-model/amazon.nova-2-lite-v1:0]": [
+  "GameDayRunner/ScoreFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:cloudwatch:us-east-1:111122223333:alarm:gameday-*]": [
+  "GameDayRunner/CheckRecoveryFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/CheckValidityFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/FisExperimentRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:ecs:us-east-1:111122223333:task-definition/GameDayWorkloadOrdersApiTaskBDF82D27:*]": [
+  "GameDayRunner/DeployBadConfigFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:fis:us-east-1:111122223333:experiment-template/*]": [
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:fis:us-east-1:111122223333:experiment/*]": [
+  "GameDayRunner/CheckValidityFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/CleanupRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource",
+  "GameDayRunner/Runner/Role/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:s3:::cdk-hnb659fds-assets-111122223333-us-east-1/*]": [
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:ssm:us-east-1:111122223333:managed-instance/*]": [
+  "GameDayRunner/FisExperimentRole/DefaultPolicy/Resource",
+  "GameDayWorkload/FisManagedInstanceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:ssm:us-east-1::document/AWSFIS-Run-*]": [
+  "GameDayRunner/FisExperimentRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-IAM5[Resource::arn:<AWS::Partition>:states:us-east-1:111122223333:execution:devops-agent-gameday:*]": [
+  "GameDayRunner/PrepareRunFn/ServiceRole/DefaultPolicy/Resource"
+ ],
+ "AwsSolutions-L1": [
+  "GameDayRunner/AlarmTriggerFn/Resource",
+  "GameDayRunner/CheckRecoveryFn/Resource",
+  "GameDayRunner/CheckValidityFn/Resource",
+  "GameDayRunner/CleanupRunFn/Resource",
+  "GameDayRunner/CollectEventsFn/Resource",
+  "GameDayRunner/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource",
+  "GameDayRunner/DeployBadConfigFn/Resource",
+  "GameDayRunner/FinishRunFn/Resource",
+  "GameDayRunner/ListenerFn/Resource",
+  "GameDayRunner/PlanReplacementsFn/Resource",
+  "GameDayRunner/PlanRoundFn/Resource",
+  "GameDayRunner/PrepareRunFn/Resource",
+  "GameDayRunner/ScoreFn/Resource",
+  "GameDayRunner/SummarizeRoundFn/Resource"
+ ],
+ "AwsSolutions-RDS10": [
+  "GameDayWorkload/OrdersDb/Resource"
+ ],
+ "AwsSolutions-RDS6": [
+  "GameDayWorkload/OrdersDb/Resource"
+ ],
+ "AwsSolutions-S1": [
+  "GameDayRunner/JournalArchive/Resource",
+  "GameDayRunner/Scenarios/Resource"
+ ],
+ "AwsSolutions-SF1": [
+  "GameDayRunner/Runner/Resource"
+ ],
+ "AwsSolutions-SMG4": [
+  "GameDayWorkload/OrdersDb/Secret/Resource"
+ ],
+ "AwsSolutions-VPC7": [
+  "GameDayWorkload/Vpc/Resource"
+ ],
+ "E1029": [
+  "GameDayWorkload/OrdersApiTask/Resource",
+  "GameDayWorkload/ReportingWorkerTask/Resource"
+ ]
+}

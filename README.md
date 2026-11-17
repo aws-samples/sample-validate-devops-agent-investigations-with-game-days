@@ -133,7 +133,7 @@ For exact, step-by-step commands (with a pre-flight check, smoke test and troubl
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r cdk/requirements.txt -r requirements-dev.txt
-python -m pytest            # offline tests: 205 passed
+python -m pytest            # offline tests: 218 passed
 cd cdk
 cdk bootstrap
 cdk deploy --all \
@@ -292,6 +292,20 @@ every number the posts quote from the runs. See its README.
 ## Security
 
 See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
+
+**Optional: check the stacks with cdk-nag.** The [cdk-nag](https://github.com/cdklabs/cdk-nag) AWS Solutions rule pack
+runs only when you ask for it, so deploying doesn't need it:
+
+```bash
+pip install -r cdk/requirements-nag.txt
+cd cdk && cdk synth -c nag=true -c @aws-cdk/core:validationReportJson=true \
+  -c agentSpaceId=<id> -c judgeModelId=<id> -c webhookSecretName=<name>
+```
+
+Synthesis stops if there are findings nobody has reviewed, and the report is written to
+`cdk/cdk.out/policy-validation-report.json`. Findings we've reviewed and accepted for a non-production sample are
+acknowledged, with their reasons, in `cdk/stacks/nag.py`, so the check passes on an unchanged copy; a new finding
+stops it.
 
 ## License
 

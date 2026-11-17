@@ -2,6 +2,31 @@
 
 Entries mention result files under `results/` from our November 2026 runs. Those files aren't in this repository.
 
+## v0.2.6 (18 November 2026)
+
+### Added
+
+* **Optional cdk-nag check** (`cdk/stacks/nag.py`, `cdk/requirements-nag.txt`), for the security review's CDK
+  scanner requirement. `cdk synth -c nag=true -c @aws-cdk/core:validationReportJson=true` registers cdk-nag 3's AWS
+  Solutions checks as a CDK validation plugin; synthesis stops on findings that haven't been reviewed, and the report
+  goes to `cdk/cdk.out/policy-validation-report.json`. Off by default: deploying doesn't need cdk-nag, and the module
+  imports nothing until the check is requested. cdk-nag is pinned at 3.0.2 (Apache-2.0; needs aws-cdk-lib 2.257 or
+  later) in its own requirements file.
+* **Every finding of the first run is reviewed and acknowledged with its reason** (105 findings under 12 AWS
+  Solutions rules, run on 18 November 2026). `nag.RULES` acknowledges plain rule IDs on construct paths (VPC7, ELB2,
+  S1, DDB3, RDS10, RDS6, SMG4, SF1, ECS2, L1, IAM4, and CDK validation's E1029 false positive). IAM5's 64 wildcard
+  findings carry the resource in their ID, including the account ID and Region, so they aren't written out:
+  `enable()` resolves each IAM policy in the app, builds the finding IDs the way cdk-nag does (`Ref` -> `<Name>`,
+  `Fn::GetAtt` -> `<Name.Attr>`), and acknowledges only those matching a reviewed pattern in `nag.IAM5_REVIEWED`.
+  A new wildcard that matches no pattern is still reported. The reasons are also in the threat model.
+* Fixed before release, found by the first run: `Validations.acknowledge()` takes an `Acknowledgment` object in
+  aws-cdk-lib 2.277 (keyword arguments raised `TypeError`), and nested construct paths are now walked one ID at a
+  time (`find_child` accepts only a direct child).
+* `tests/test_nag.py` (13 tests) and `tests/nag_report_v026.json`, the first run's findings with the account ID
+  replaced by the documentation placeholder: every finding is covered by an acknowledgement, unreviewed wildcards
+  stay reported, finding IDs are built like cdk-nag's, `Acknowledgment` objects are used, and `nag.py` holds no
+  account ID, Region or model ID. **218 tests.**
+
 ## v0.2.5 (17 November 2026)
 
 ### Changed

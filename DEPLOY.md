@@ -200,7 +200,7 @@ echo "$AWS_REGION $CDK_DEFAULT_ACCOUNT $AGENT_SPACE_ID"
    python -m pytest -q
    python scripts/save_webhook_secret.py --name $WEBHOOK_SECRET_NAME
    ```
-   Expect `205 passed`. Three of them check our published results in `results-2026-11/`. The secret script asks for the URL, then the secret, which isn't shown as you type.
+   Expect `218 passed`. Three of them check our published results in `results-2026-11/`. The secret script asks for the URL, then the secret, which isn't shown as you type.
    Delete your temporary note afterwards.
 
    **Redeploying after Step 13?** Step 13 schedules the secret for deletion with a 7-day recovery window. Until
@@ -242,6 +242,11 @@ Docker Desktop must be running.
 python scripts/log_group_report.py cdk/cdk.out/GameDayRunner.template.json cdk/cdk.out/GameDayWorkload.template.json
 ```
 - The last command should end with `OK: every log group has a retention and is deleted with its stack`.
+- **Optional, before you deploy: cdk-nag.** To check the templates against the cdk-nag AWS Solutions rules, run
+  `pip install -r cdk/requirements-nag.txt` once, then
+  `(cd cdk && cdk synth "${CTX[@]}" -c nag=true -c @aws-cdk/core:validationReportJson=true)`. It stops if there are
+  findings nobody has reviewed, and writes them to `cdk/cdk.out/policy-validation-report.json`. The normal synth and
+  deploy above don't run it.
 - **Upgrading from v0.2.3 or earlier with the stacks still deployed:** destroy them first (save the results, Step 13),
   or delete the `/aws/lambda/GameDayRunner-*` log groups. v0.2.4 defines those log groups in the stack, and
   CloudFormation can't create a log group that already exists.
