@@ -1,0 +1,30 @@
+{
+  "description": "S3 database failover: Aurora writer failover",
+  "targets": {
+    "dbCluster": {
+      "resourceType": "aws:rds:cluster",
+      "resourceArns": [
+        "{{DbClusterArn}}"
+      ],
+      "selectionMode": "ALL"
+    }
+  },
+  "actions": {
+    "failover": {
+      "actionId": "aws:rds:failover-db-cluster",
+      "targets": {
+        "Clusters": "dbCluster"
+      }
+    }
+  },
+  "stopConditions": [
+    {
+      "source": "aws:cloudwatch:alarm",
+      "value": "{{GuardrailAlarmArn}}"
+    }
+  ],
+  "roleArn": "{{FisRoleArn}}",
+  "tags": {
+    "gameday": "true"
+  }
+}

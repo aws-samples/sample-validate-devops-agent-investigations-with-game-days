@@ -1,0 +1,5 @@
+numpy>=1.26
+PyYAML>=6.0
+pytest>=8.0
+boto3>=1.43.36
+markdown-it-py>=3.0

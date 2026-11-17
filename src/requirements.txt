@@ -1,0 +1,2 @@
+# Bundled into the Lambda package. The devops-agent client needs a recent boto3.
+boto3>=1.43.36

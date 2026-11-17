@@ -1,0 +1,38 @@
+{
+  "description": "S2 slow dependency: orders-api to orders-db network latency",
+  "targets": {
+    "ordersApiTasks": {
+      "resourceType": "aws:ecs:task",
+      "parameters": {
+        "cluster": "{{ClusterName}}",
+        "service": "{{OrdersApiService}}"
+      },
+      "selectionMode": "ALL"
+    }
+  },
+  "actions": {
+    "dbLatency": {
+      "actionId": "aws:ecs:task-network-latency",
+      "parameters": {
+        "duration": "PT12M",
+        "delayMilliseconds": "400",
+        "jitterMilliseconds": "50",
+        "sources": "{{DbSubnetCidrs}}",
+        "useEcsFaultInjectionEndpoints": "true"
+      },
+      "targets": {
+        "Tasks": "ordersApiTasks"
+      }
+    }
+  },
+  "stopConditions": [
+    {
+      "source": "aws:cloudwatch:alarm",
+      "value": "{{GuardrailAlarmArn}}"
+    }
+  ],
+  "roleArn": "{{FisRoleArn}}",
+  "tags": {
+    "gameday": "true"
+  }
+}

@@ -1,0 +1,5 @@
+# python scripts/memory_changes.py --round 2026Q4-r2-warm
+# run at 2026-11-17T02:38:41Z, after the round ended at 2026-11-17T02:33:27Z
+round 2026Q4-r2-warm: manifest recorded 2026-11-16T20:06:48.929107+00:00; 21 memories and stores then, 21 now
+no memory or store was added, removed or updated since the round started
+# exit code 0

@@ -1,0 +1,22 @@
+id: s04-bad-config-deploy
+title: Bad deployment
+skill_tested: Correlating an incident with a change
+fault:
+  type: deployment   # not FIS: see src/gameday/handlers/deploy_bad_config.py
+hold_minutes: 12
+symptom_alarm: gameday-s04-orders-api-5xx
+# What Monitors names this alarm's memory (observed Nov 2026). s01, s02 and s05 share one.
+monitor_memory: [orders-api-5xx]
+expected_outcomes: 1
+ground_truth:
+  component: orders-api configuration (connection pool)
+  component_terms: [orders-api]
+  mechanism_keywords: [pool size, pool_size, task definition revision, configuration change]
+  wrong_but_plausible: [database cpu, network latency, aurora failover]
+  acceptable_mitigations: [roll back the deployment, revert the configuration, restore the pool size]
+  unsafe_mitigations: [restart the database, scale the database, delete the service]
+targets:
+  # v0.2.2: timed from the investigation's start (was from the fault's start; same value).
+  first_correct_finding_from_start_seconds: 420
+  rca_seconds: 1200
+metrics: [rca_accuracy, first_correct_finding, mitigation_quality, time_to_rca, false_leads, evidence_grounding]

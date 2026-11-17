@@ -1,0 +1,43 @@
+2026Q4-r1-warm: agent-seconds from the cost file for 15 runs, from --runs for 0, missing for 0
+2026Q4-r2-warm: agent-seconds from the cost file for 15 runs, from --runs for 0, missing for 0
+Learning lift: 2026Q4-r2-warm compared with 2026Q4-r1-warm (lower is better)
+
+Agent-seconds per investigation: -4.4% overall, lower in 4 of 5 scenarios, one-sided p = 0.0977, two-sided p = 0.19325 (monte carlo (20000))
+  s01-ecs-cpu-saturation          247.0 ->    227.0    -8.1%  (n 3/3)
+  s02-db-network-latency          222.0 ->    200.0    -9.9%  (n 3/3)
+  s03-aurora-failover             263.0 ->    264.0    +0.4%  (n 3/3)
+  s04-bad-config-deploy           275.0 ->    272.0    -1.1%  (n 3/3)
+  s05-red-herring                 244.0 ->    237.0    -2.9%  (n 3/3)
+
+Seconds to first correct finding, from the investigation's start: +19.4% overall, lower in 0 of 5 scenarios, one-sided p = 0.9511, two-sided p = 0.09545 (monte carlo (20000))
+  s01-ecs-cpu-saturation           58.2 ->     83.9   +44.1%  (n 3/3)
+  s02-db-network-latency           78.6 ->     88.2   +12.2%  (n 3/3)
+  s03-aurora-failover              36.3 ->     38.3    +5.5%  (n 3/3)
+  s04-bad-config-deploy            79.1 ->     88.8   +12.2%  (n 3/3)
+  s05-red-herring                  73.5 ->     92.9   +26.4%  (n 3/3)
+
+Seconds to first correct finding, from the fault's start: +0.0% overall, lower in 2 of 5 scenarios, one-sided p = 0.35295, two-sided p = 0.70875 (monte carlo (20000))
+  s01-ecs-cpu-saturation          310.2 ->    374.5   +20.7%  (n 3/3)
+  s02-db-network-latency          348.4 ->    386.2   +10.9%  (n 3/3)
+  s03-aurora-failover             151.1 ->    117.4   -22.3%  (n 3/3)
+  s04-bad-config-deploy           423.6 ->    381.1   -10.0%  (n 3/3)
+  s05-red-herring                 338.7 ->    362.2    +7.0%  (n 3/3)
+
+Seconds to root cause (investigation end): -4.8% overall, lower in 4 of 5 scenarios, one-sided p = 0.07885, two-sided p = 0.1603 (monte carlo (20000))
+  s01-ecs-cpu-saturation          513.2 ->    496.8    -3.2%  (n 3/3)
+  s02-db-network-latency          453.1 ->    479.0    +5.7%  (n 3/3)
+  s03-aurora-failover             392.1 ->    342.5   -12.6%  (n 3/3)
+  s04-bad-config-deploy           620.4 ->    551.5   -11.1%  (n 3/3)
+  s05-red-herring                 502.0 ->    493.7    -1.7%  (n 3/3)
+
+Detection: fault start to investigation start (memory can't change this): -6.7% overall, lower in 2 of 5 scenarios, one-sided p = 0.0908, two-sided p = 0.18465 (monte carlo (20000))
+  s01-ecs-cpu-saturation          254.4 ->    277.1    +8.9%  (n 3/3)
+  s02-db-network-latency          254.5 ->    290.4   +14.1%  (n 3/3)
+  s03-aurora-failover             114.8 ->     74.5   -35.1%  (n 3/3)
+  s04-bad-config-deploy           350.8 ->    290.0   -17.3%  (n 3/3)
+  s05-red-herring                 261.6 ->    278.1    +6.3%  (n 3/3)
+
+Caveats:
+  - Small samples: typically 3 runs per scenario per round. Treat p-values as a guide, not a proof.
+  - Order: the baseline round ran first. Service-side changes, warm caches or time of day can also explain a difference. Alternate cold and warm rounds, or repeat the baseline afterwards, to check.
+  - Memory: a shared Agent Space keeps learning between rounds. Record the knowledge manifest of both rounds and say which memories were on.

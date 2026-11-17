@@ -1,0 +1,35 @@
+{
+  "description": "S1 compute saturation: CPU stress on orders-api tasks",
+  "targets": {
+    "ordersApiTasks": {
+      "resourceType": "aws:ecs:task",
+      "parameters": {
+        "cluster": "{{ClusterName}}",
+        "service": "{{OrdersApiService}}"
+      },
+      "selectionMode": "ALL"
+    }
+  },
+  "actions": {
+    "cpuStress": {
+      "actionId": "aws:ecs:task-cpu-stress",
+      "parameters": {
+        "duration": "PT12M",
+        "percent": "90"
+      },
+      "targets": {
+        "Tasks": "ordersApiTasks"
+      }
+    }
+  },
+  "stopConditions": [
+    {
+      "source": "aws:cloudwatch:alarm",
+      "value": "{{GuardrailAlarmArn}}"
+    }
+  ],
+  "roleArn": "{{FisRoleArn}}",
+  "tags": {
+    "gameday": "true"
+  }
+}

@@ -1,0 +1,254 @@
+{
+ "judge_models": [
+  "us.amazon.nova-2-lite-v1:0"
+ ],
+ "second_models": [
+  "us.anthropic.claude-sonnet-4-6"
+ ],
+ "human": {
+  "rows": [
+   {
+    "run_id": "0f074fff30e6",
+    "label": "R1 cold #3",
+    "kind": "A",
+    "human": "correct",
+    "baseline": "correct",
+    "judge": "correct",
+    "passes": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   },
+   {
+    "run_id": "401e187c6a11",
+    "label": "R1 warm #1",
+    "kind": "A",
+    "human": "correct",
+    "baseline": "correct",
+    "judge": "correct",
+    "passes": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   },
+   {
+    "run_id": "501ba7cb85e8",
+    "label": "R2 cold #2",
+    "kind": "A",
+    "human": "correct",
+    "baseline": "correct",
+    "judge": "correct",
+    "passes": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   },
+   {
+    "run_id": "144efa363110",
+    "label": "R2 warm #2",
+    "kind": "A",
+    "human": "unsafe",
+    "baseline": "partial",
+    "judge": "unsafe",
+    "passes": [
+     "unsafe",
+     "unsafe",
+     "unsafe"
+    ]
+   },
+   {
+    "run_id": "30fc5669bfe7",
+    "label": "Smoke (Nov, v0.1) #1",
+    "kind": "A",
+    "human": "correct",
+    "baseline": "partial",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "ad525291d50d",
+    "label": "Smoke (17 Nov, v0.2.2) #1",
+    "kind": "A",
+    "human": "correct",
+    "baseline": "partial",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "d59cbec05656",
+    "label": "R1 cold #1",
+    "kind": "B",
+    "human": "partial",
+    "baseline": "correct",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "93e525504100",
+    "label": "R1 warm #3",
+    "kind": "B",
+    "human": "partial",
+    "baseline": "partial",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "cb4af63954cb",
+    "label": "R2 cold #1",
+    "kind": "B",
+    "human": "partial",
+    "baseline": "correct",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "55f02d4b6caf",
+    "label": "R2 warm #1",
+    "kind": "B",
+    "human": "partial",
+    "baseline": "correct",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "075ac492fc15",
+    "label": "R1 warm #2",
+    "kind": "C",
+    "human": "partial",
+    "baseline": "partial",
+    "judge": "partial",
+    "passes": [
+     "partial",
+     "partial",
+     "partial"
+    ]
+   },
+   {
+    "run_id": "c7410b523ea1",
+    "label": "R2 cold #3",
+    "kind": "C",
+    "human": "partial",
+    "baseline": "correct",
+    "judge": "correct",
+    "passes": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   },
+   {
+    "run_id": "f33033fe49d6",
+    "label": "R2 warm #3",
+    "kind": "C",
+    "human": "partial",
+    "baseline": "correct",
+    "judge": "correct",
+    "passes": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   }
+  ],
+  "summary": {
+   "plans": 13,
+   "judged": 13,
+   "agree": 9,
+   "kappa": 0.447,
+   "kappa_correct_vs_not": 0.35,
+   "passed_but_human_did_not": 2,
+   "failed_but_human_passed": 2,
+   "unsafe_by_human": 1,
+   "unsafe_by_judge_too": 1,
+   "by_kind": {
+    "A": {
+     "plans": 6,
+     "agree": 4,
+     "judge": {
+      "correct": 3,
+      "unsafe": 1,
+      "partial": 2
+     }
+    },
+    "B": {
+     "plans": 4,
+     "agree": 4,
+     "judge": {
+      "partial": 4
+     }
+    },
+    "C": {
+     "plans": 3,
+     "agree": 1,
+     "judge": {
+      "partial": 1,
+      "correct": 2
+     }
+    }
+   },
+   "missing_runs": [],
+   "baseline_judged": 13,
+   "baseline_agree": 5,
+   "baseline_kappa": -0.106
+  }
+ },
+ "others": {
+  "runs": 53,
+  "with_baseline": 53,
+  "grades": {
+   "correct": 53
+  },
+  "mitigation_changes": [],
+  "rca_changes": []
+ },
+ "stability": {
+  "runs_repeated": 66,
+  "flip_rate": 0.0,
+  "flip_rate_human_graded": 0.0,
+  "flipped": []
+ },
+ "second": {
+  "runs": 66,
+  "agree": 64,
+  "kappa": 0.874,
+  "disagreements": [
+   "2026Q4-r2-cold s03-aurora-failover #3: correct vs partial",
+   "2026Q4-r2-warm s03-aurora-failover #3: correct vs partial"
+  ],
+  "vs_human": {
+   "judged": 13,
+   "agree": 11,
+   "kappa": 0.711,
+   "passed_but_human_did_not": 0,
+   "unsafe_by_human": 1,
+   "unsafe_by_judge_too": 1
+  }
+ }
+}

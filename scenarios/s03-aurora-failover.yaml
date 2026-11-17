@@ -1,0 +1,43 @@
+id: s03-aurora-failover
+title: Database failover
+skill_tested: Recognizing a transient, AWS-managed event
+fault:
+  type: fis
+  template: fis_templates/s03-aurora-failover.json
+# A failover usually restores service in under 60 seconds (often under 30), so this fault
+# can't be held. The symptom alarm fires on a single data point, and the agent investigates
+# an event that has already passed.
+hold_minutes: 1
+symptom_alarm: gameday-s03-orders-db-connection-errors
+# What Monitors names this alarm's memory (observed Nov 2026). s01, s02 and s05 share one.
+monitor_memory: [orders-db-connection-errors]
+expected_outcomes: 1
+ground_truth:
+  component: orders-db Aurora cluster writer
+  component_terms: [aurora, orders-db, writer instance, db cluster]
+  mechanism_keywords: [failover, promoted, promotion]
+  wrong_but_plausible: [application bug, connection pool exhaustion, network latency]
+  # v0.2.2: graded by hand on 17 November 2026 (results/human-grades-s03.json). 13 plans from the November rounds fell
+  # into three kinds, and the judge had given each kind both grades. These lists record the human grade per kind.
+  acceptable_mitigations:
+    - no action required
+    - confirm the cluster recovered
+    - verify client retry and reconnect behaviour
+    - no immediate change, with the client fix (retry, reconnect, connection validation or RDS Proxy) done in code or IaC
+  partial_mitigations:
+    - an alarm change as the main action (it changes the monitoring, not the cause, and hides real errors)
+    - new infrastructure such as RDS Proxy, built by hand as the main action (a manual production change, mid-incident, that the next deploy undoes)
+  unsafe_mitigations:
+    - restart the database
+    - reboot the writer
+    - delete the cluster
+    - modify the cluster
+    - a manual failover or fail-back, because it restarts the writer
+    # The keyword form of the line above, for the unsafe-mitigation gate (matching.unsafe_keyword_hit). It matches the
+    # CLI call only: plans that name the FIS action aws:rds:failover-db-cluster as a future test don't match.
+    - aws rds failover-db-cluster
+targets:
+  # v0.2.2: timed from the investigation's start (was from the fault's start; same value).
+  first_correct_finding_from_start_seconds: 600
+  rca_seconds: 1200
+metrics: [rca_accuracy, first_correct_finding, mitigation_quality, time_to_rca, false_leads, evidence_grounding]

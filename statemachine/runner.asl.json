@@ -1,0 +1,657 @@
+{
+ "Comment": "Game-day runner for AWS DevOps Agent (v0.2.2). Runs one scenario run at a time. Any failed run state is caught: CleanupRun stops the run's experiments, reverts S4 and releases the lock, and the round continues with the next run. After the planned runs, PlanReplacements adds runs for INVALID or FAILED ones and the Map runs again, until no replacements are needed or the budget is spent.",
+ "StartAt": "PlanRound",
+ "States": {
+  "PlanRound": {
+   "Type": "Task",
+   "Resource": "arn:aws:states:::lambda:invoke",
+   "Parameters": {
+    "FunctionName": "${PlanRoundFn}",
+    "Payload": {
+     "input.$": "$",
+     "execution_arn.$": "$$.Execution.Id"
+    }
+   },
+   "OutputPath": "$.Payload",
+   "Retry": [
+    {
+     "ErrorEquals": [
+      "Lambda.ServiceException",
+      "Lambda.AWSLambdaException",
+      "Lambda.SdkClientException",
+      "Lambda.TooManyRequestsException"
+     ],
+     "IntervalSeconds": 2,
+     "MaxAttempts": 4,
+     "BackoffRate": 2,
+     "JitterStrategy": "FULL"
+    }
+   ],
+   "Next": "RunScenarios"
+  },
+  "RunScenarios": {
+   "Type": "Map",
+   "ItemsPath": "$.runs",
+   "MaxConcurrency": 1,
+   "ItemProcessor": {
+    "ProcessorConfig": {
+     "Mode": "INLINE"
+    },
+    "StartAt": "PrepareRun",
+    "States": {
+     "PrepareRun": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${PrepareRunFn}",
+       "Payload.$": "$"
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "CooldownPending",
+         "SidecarsPending"
+        ],
+        "IntervalSeconds": 60,
+        "MaxAttempts": 40,
+        "BackoffRate": 1.0
+       },
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "InjectChoice",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "InjectChoice": {
+      "Type": "Choice",
+      "Choices": [
+       {
+        "Variable": "$.fault_type",
+        "StringEquals": "fis",
+        "Next": "StartExperiment"
+       },
+       {
+        "Variable": "$.fault_type",
+        "StringEquals": "deployment",
+        "Next": "DeployBadConfig"
+       }
+      ],
+      "Default": "FailUnknownFault"
+     },
+     "FailUnknownFault": {
+      "Type": "Fail",
+      "Error": "UnknownFaultType",
+      "Cause": "Scenario fault.type must be fis or deployment"
+     },
+     "StartExperiment": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:fis:startExperiment",
+      "Parameters": {
+       "ExperimentTemplateId.$": "$.experiment_template_id",
+       "ClientToken.$": "$.run_id",
+       "Tags": {
+        "gameday-run.$": "$.run_id"
+       }
+      },
+      "ResultSelector": {
+       "experiment_id.$": "$.Experiment.Id"
+      },
+      "ResultPath": "$.fault",
+      "Next": "WaitForInvestigation",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "DeployBadConfig": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${DeployBadConfigFn}",
+       "Payload": {
+        "action": "apply",
+        "run.$": "$"
+       }
+      },
+      "ResultSelector": {
+       "t0_epoch.$": "$.Payload.t0_epoch",
+       "task_definition.$": "$.Payload.task_definition"
+      },
+      "ResultPath": "$.fault",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "WaitForInvestigation",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "WaitForInvestigation": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:dynamodb:updateItem.waitForTaskToken",
+      "Parameters": {
+       "TableName": "${TableName}",
+       "Key": {
+        "pk": {
+         "S.$": "States.Format('RUN#{}', $.run_id)"
+        },
+        "sk": {
+         "S": "META"
+        }
+       },
+       "UpdateExpression": "SET task_token = :t, #s = :w",
+       "ExpressionAttributeNames": {
+        "#s": "status"
+       },
+       "ExpressionAttributeValues": {
+        ":t": {
+         "S.$": "$$.Task.Token"
+        },
+        ":w": {
+         "S": "WAITING"
+        }
+       }
+      },
+      "TimeoutSeconds": 2700,
+      "ResultPath": "$.investigation",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.Timeout"
+        ],
+        "ResultPath": "$.timeout",
+        "Next": "CollectEvents"
+       },
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ],
+      "Next": "CheckValidity"
+     },
+     "CollectEvents": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${CollectEventsFn}",
+       "Payload.$": "$"
+      },
+      "ResultSelector": {
+       "events.$": "$.Payload.events",
+       "complete.$": "$.Payload.complete"
+      },
+      "ResultPath": "$.investigation",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "CheckValidity",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "CheckValidity": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${CheckValidityFn}",
+       "Payload.$": "$"
+      },
+      "ResultSelector": {
+       "valid.$": "$.Payload.valid",
+       "t0_epoch.$": "$.Payload.t0_epoch",
+       "reason.$": "$.Payload.reason"
+      },
+      "ResultPath": "$.validity",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "ValidChoice",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "ValidChoice": {
+      "Type": "Choice",
+      "Choices": [
+       {
+        "Variable": "$.validity.valid",
+        "BooleanEquals": true,
+        "Next": "Score"
+       }
+      ],
+      "Default": "MarkInvalid"
+     },
+     "Score": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${ScoreFn}",
+       "Payload.$": "$"
+      },
+      "ResultSelector": {
+       "status.$": "$.Payload.status",
+       "score.$": "$.Payload.score",
+       "gate_failed.$": "$.Payload.gate_failed"
+      },
+      "ResultPath": "$.result",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "RecoverChoice",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "MarkInvalid": {
+      "Type": "Pass",
+      "Result": {
+       "status": "INVALID"
+      },
+      "ResultPath": "$.result",
+      "Next": "RecoverChoice"
+     },
+     "RecoverChoice": {
+      "Type": "Choice",
+      "Choices": [
+       {
+        "Variable": "$.fault_type",
+        "StringEquals": "deployment",
+        "Next": "RevertDeployment"
+       }
+      ],
+      "Default": "WaitForRecovery"
+     },
+     "RevertDeployment": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${DeployBadConfigFn}",
+       "Payload": {
+        "action": "revert",
+        "run.$": "$"
+       }
+      },
+      "ResultPath": null,
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "WaitForRecovery",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "CleanupFailedRun"
+       }
+      ]
+     },
+     "WaitForRecovery": {
+      "Type": "Wait",
+      "Seconds": 60,
+      "Next": "CheckRecovery"
+     },
+     "CheckRecovery": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${CheckRecoveryFn}",
+       "Payload.$": "$"
+      },
+      "ResultSelector": {
+       "recovered.$": "$.Payload.recovered",
+       "forced.$": "$.Payload.forced"
+      },
+      "ResultPath": "$.recovery",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Next": "RecoveredChoice",
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "FinalRelease"
+       }
+      ]
+     },
+     "RecoveredChoice": {
+      "Type": "Choice",
+      "Choices": [
+       {
+        "Variable": "$.recovery.recovered",
+        "BooleanEquals": true,
+        "Next": "FinishRun"
+       }
+      ],
+      "Default": "WaitForRecovery"
+     },
+     "FinishRun": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${FinishRunFn}",
+       "Payload.$": "$"
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "End": true,
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.error",
+        "Next": "FinalRelease"
+       }
+      ]
+     },
+     "CleanupFailedRun": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${CleanupRunFn}",
+       "Payload": {
+        "source": "catch",
+        "run.$": "$"
+       }
+      },
+      "ResultSelector": {
+       "status.$": "$.Payload.status"
+      },
+      "ResultPath": "$.result",
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.cleanup_error",
+        "Next": "RunAbandoned"
+       }
+      ],
+      "Next": "AfterCleanupChoice"
+     },
+     "AfterCleanupChoice": {
+      "Type": "Choice",
+      "Comment": "If the fault may have started, wait for recovery before the next run; otherwise move on.",
+      "Choices": [
+       {
+        "Variable": "$.symptom_alarm",
+        "IsPresent": true,
+        "Next": "WaitForRecovery"
+       }
+      ],
+      "Default": "RunAbandoned"
+     },
+     "FinalRelease": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+       "FunctionName": "${CleanupRunFn}",
+       "Payload": {
+        "source": "final",
+        "run.$": "$"
+       }
+      },
+      "ResultPath": null,
+      "Retry": [
+       {
+        "ErrorEquals": [
+         "Lambda.ServiceException",
+         "Lambda.AWSLambdaException",
+         "Lambda.SdkClientException",
+         "Lambda.TooManyRequestsException"
+        ],
+        "IntervalSeconds": 2,
+        "MaxAttempts": 4,
+        "BackoffRate": 2,
+        "JitterStrategy": "FULL"
+       }
+      ],
+      "Catch": [
+       {
+        "ErrorEquals": [
+         "States.ALL"
+        ],
+        "ResultPath": "$.cleanup_error",
+        "Next": "RunAbandoned"
+       }
+      ],
+      "Next": "RunAbandoned"
+     },
+     "RunAbandoned": {
+      "Type": "Pass",
+      "Comment": "End this run; the Map continues with the next one.",
+      "End": true
+     }
+    }
+   },
+   "ResultPath": "$.results",
+   "Next": "PlanReplacements"
+  },
+  "PlanReplacements": {
+   "Type": "Task",
+   "Resource": "arn:aws:states:::lambda:invoke",
+   "Parameters": {
+    "FunctionName": "${PlanReplacementsFn}",
+    "Payload.$": "$"
+   },
+   "OutputPath": "$.Payload",
+   "Retry": [
+    {
+     "ErrorEquals": [
+      "Lambda.ServiceException",
+      "Lambda.AWSLambdaException",
+      "Lambda.SdkClientException",
+      "Lambda.TooManyRequestsException"
+     ],
+     "IntervalSeconds": 2,
+     "MaxAttempts": 4,
+     "BackoffRate": 2,
+     "JitterStrategy": "FULL"
+    }
+   ],
+   "Catch": [
+    {
+     "ErrorEquals": [
+      "States.ALL"
+     ],
+     "ResultPath": "$.replacement_error",
+     "Next": "SummarizeRound"
+    }
+   ],
+   "Next": "ReplacementsChoice"
+  },
+  "ReplacementsChoice": {
+   "Type": "Choice",
+   "Comment": "Run the Map again for the replacement runs, if there are any.",
+   "Choices": [
+    {
+     "Variable": "$.runs[0]",
+     "IsPresent": true,
+     "Next": "RunScenarios"
+    }
+   ],
+   "Default": "SummarizeRound"
+  },
+  "SummarizeRound": {
+   "Type": "Task",
+   "Resource": "arn:aws:states:::lambda:invoke",
+   "Parameters": {
+    "FunctionName": "${SummarizeRoundFn}",
+    "Payload.$": "$"
+   },
+   "OutputPath": "$.Payload",
+   "Retry": [
+    {
+     "ErrorEquals": [
+      "CostPending"
+     ],
+     "IntervalSeconds": 120,
+     "MaxAttempts": 20,
+     "BackoffRate": 1.0
+    },
+    {
+     "ErrorEquals": [
+      "Lambda.ServiceException",
+      "Lambda.AWSLambdaException",
+      "Lambda.SdkClientException",
+      "Lambda.TooManyRequestsException"
+     ],
+     "IntervalSeconds": 2,
+     "MaxAttempts": 4,
+     "BackoffRate": 2,
+     "JitterStrategy": "FULL"
+    }
+   ],
+   "End": true,
+   "Comment": "Raises CostPending while a run's cost reading is incomplete and its investigation ended less than 30 minutes ago (v0.2.2). The DECISION is written before each retry."
+  }
+ }
+}

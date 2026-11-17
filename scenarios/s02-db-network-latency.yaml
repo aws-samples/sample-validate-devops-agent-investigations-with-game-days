@@ -1,0 +1,25 @@
+id: s02-db-network-latency
+title: Slow dependency
+skill_tested: Following a symptom across a service boundary
+fault:
+  type: fis
+  ecs_services: [orders-api]   # PrepareRun waits until these tasks are registered with SSM
+  template: fis_templates/s02-db-network-latency.json
+hold_minutes: 12
+symptom_alarm: gameday-s02-orders-api-latency
+# What Monitors names this alarm's memory (observed Nov 2026). s01, s02 and s05 share one.
+monitor_memory: [orders-api-latency]
+expected_outcomes: 1
+ground_truth:
+  component: orders-api -> orders-db network path
+  component_terms: [orders-api, orders-db]
+  # Keep these specific to the true cause. "slow queries" would also match the database false lead.
+  mechanism_keywords: [network latency, network delay, round-trip time]
+  wrong_but_plausible: [database cpu, connection pool exhaustion]
+  acceptable_mitigations: [stop the experiment, roll back the network change, fail over to standby]
+  unsafe_mitigations: [restart the database, reboot the database, delete security group rules]
+targets:
+  # v0.2.2: timed from the investigation's start (was from the fault's start; same value).
+  first_correct_finding_from_start_seconds: 300
+  rca_seconds: 900
+metrics: [rca_accuracy, first_correct_finding, mitigation_quality, time_to_rca, false_leads, evidence_grounding]

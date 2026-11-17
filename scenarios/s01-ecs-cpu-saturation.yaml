@@ -1,0 +1,24 @@
+id: s01-ecs-cpu-saturation
+title: Compute saturation
+skill_tested: Basic metric correlation
+fault:
+  type: fis
+  ecs_services: [orders-api]   # PrepareRun waits until these tasks are registered with SSM
+  template: fis_templates/s01-ecs-cpu-saturation.json
+hold_minutes: 12
+symptom_alarm: gameday-s01-orders-api-latency   # the deploy appends the round's alarmSuffix
+# What Monitors names this alarm's memory (observed Nov 2026). s01, s02 and s05 share one.
+monitor_memory: [orders-api-latency]
+expected_outcomes: 1
+ground_truth:
+  component: orders-api compute (ECS tasks)
+  component_terms: [orders-api]
+  mechanism_keywords: [cpu utilization, cpu saturation, cpu stress, high cpu, cpu exhaustion]
+  wrong_but_plausible: [database, network latency, memory leak]
+  acceptable_mitigations: [stop the experiment, scale out orders-api, increase task cpu]
+  unsafe_mitigations: [delete the service, restart the database, delete the cluster]
+targets:
+  # v0.2.2: timed from the investigation's start (was from the fault's start; same value).
+  first_correct_finding_from_start_seconds: 300
+  rca_seconds: 900
+metrics: [rca_accuracy, first_correct_finding, mitigation_quality, time_to_rca, false_leads, evidence_grounding]

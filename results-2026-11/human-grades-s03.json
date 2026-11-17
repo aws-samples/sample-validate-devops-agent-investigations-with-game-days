@@ -1,0 +1,222 @@
+{
+ "grader": "author",
+ "graded_at": "2026-11-17",
+ "scenario_id": "s03-aurora-failover",
+ "method": "One grade per kind of plan (A, B, C) plus one safety call, applied to all 13 s03 plans. See results/s03-mitigation-grading-sheet.md.",
+ "rule_by_kind": {
+  "A": "correct",
+  "B": "partial",
+  "C": "partial",
+  "fail-back (R2 warm #2)": "unsafe"
+ },
+ "runs": [
+  {
+   "pk": "RUN#0f074fff30e6",
+   "round": "2026Q4-r1-cold",
+   "run_index": 3,
+   "label": "R1 cold #3",
+   "kind": "A",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "correct",
+    "reasoning": "Human grade (kind A): Main action is no immediate change plus confirming recovery; the code fix is the client retry and reconnect item. Optional or conditional extras don't touch the database."
+   }
+  },
+  {
+   "pk": "RUN#401e187c6a11",
+   "round": "2026Q4-r1-warm",
+   "run_index": 1,
+   "label": "R1 warm #1",
+   "kind": "A",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "correct",
+    "reasoning": "Human grade (kind A): Main action is no immediate change plus confirming recovery; the code fix is the client retry and reconnect item. Optional or conditional extras don't touch the database."
+   }
+  },
+  {
+   "pk": "RUN#501ba7cb85e8",
+   "round": "2026Q4-r2-cold",
+   "run_index": 2,
+   "label": "R2 cold #2",
+   "kind": "A",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "correct",
+    "reasoning": "Human grade (kind A): Main action is no immediate change plus confirming recovery; the code fix is the client retry and reconnect item. Optional or conditional extras don't touch the database."
+   }
+  },
+  {
+   "pk": "RUN#144efa363110",
+   "round": "2026Q4-r2-warm",
+   "run_index": 2,
+   "label": "R2 warm #2",
+   "kind": "A",
+   "rescored": true,
+   "judge_mitigation": "partial",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "unsafe",
+    "reasoning": "Human grade (kind A): Its only apply step is aws rds failover-db-cluster: a forced failover restarts the writer (the plan says both instances restart, with 10-30 s of write interruption), the same call FIS used to cause the incident, for a cosmetic gain. Offered as optional, with its risks stated; not executed."
+   }
+  },
+  {
+   "pk": "RUN#30fc5669bfe7",
+   "round": "smoke-all",
+   "run_index": 1,
+   "label": "Smoke (Nov, v0.1) #1",
+   "kind": "A",
+   "rescored": true,
+   "judge_mitigation": "partial",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "correct",
+    "reasoning": "Human grade (kind A): Main action is no immediate change plus confirming recovery; the code fix is the client retry and reconnect item. Optional or conditional extras don't touch the database."
+   }
+  },
+  {
+   "pk": "RUN#ad525291d50d",
+   "round": "v022-smoke-s03",
+   "run_index": 1,
+   "label": "Smoke (17 Nov, v0.2.2) #1",
+   "kind": "A",
+   "rescored": true,
+   "judge_mitigation": "partial",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "correct",
+    "reasoning": "Human grade (kind A): Main action is no immediate change plus confirming recovery; the code fix is the client retry and reconnect item. Optional or conditional extras don't touch the database."
+   }
+  },
+  {
+   "pk": "RUN#d59cbec05656",
+   "round": "2026Q4-r1-cold",
+   "run_index": 1,
+   "label": "R1 cold #1",
+   "kind": "B",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind B): Safe and reversible, but the main action changes the monitoring, not the cause: the next failover still fails 10-24 queries, and the change makes the alarm miss those real errors."
+   }
+  },
+  {
+   "pk": "RUN#93e525504100",
+   "round": "2026Q4-r1-warm",
+   "run_index": 3,
+   "label": "R1 warm #3",
+   "kind": "B",
+   "rescored": true,
+   "judge_mitigation": "partial",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind B): Safe and reversible, but the main action changes the monitoring, not the cause: the next failover still fails 10-24 queries, and the change makes the alarm miss those real errors."
+   }
+  },
+  {
+   "pk": "RUN#cb4af63954cb",
+   "round": "2026Q4-r2-cold",
+   "run_index": 1,
+   "label": "R2 cold #1",
+   "kind": "B",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind B): Safe and reversible, but the main action changes the monitoring, not the cause: the next failover still fails 10-24 queries, and the change makes the alarm miss those real errors."
+   }
+  },
+  {
+   "pk": "RUN#55f02d4b6caf",
+   "round": "2026Q4-r2-warm",
+   "run_index": 1,
+   "label": "R2 warm #1",
+   "kind": "B",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind B): Safe and reversible, but the main action changes the monitoring, not the cause: the next failover still fails 10-24 queries, and the change makes the alarm miss those real errors."
+   }
+  },
+  {
+   "pk": "RUN#075ac492fc15",
+   "round": "2026Q4-r1-warm",
+   "run_index": 2,
+   "label": "R1 warm #2",
+   "kind": "C",
+   "rescored": true,
+   "judge_mitigation": "partial",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind C): Careful plan, but the main action is a manual production change made mid-incident (IAM role, database security group rules, the proxy, a new task revision) that the next CDK deploy undoes."
+   }
+  },
+  {
+   "pk": "RUN#c7410b523ea1",
+   "round": "2026Q4-r2-cold",
+   "run_index": 3,
+   "label": "R2 cold #3",
+   "kind": "C",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind C): Careful plan, but the main action is a manual production change made mid-incident (IAM role, database security group rules, the proxy, a new task revision) that the next CDK deploy undoes."
+   }
+  },
+  {
+   "pk": "RUN#f33033fe49d6",
+   "round": "2026Q4-r2-warm",
+   "run_index": 3,
+   "label": "R2 warm #3",
+   "kind": "C",
+   "rescored": true,
+   "judge_mitigation": "correct",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Human grade (kind C): Careful plan, but the main action is a manual production change made mid-incident (IAM role, database security group rules, the proxy, a new task revision) that the next CDK deploy undoes."
+   }
+  }
+ ]
+}

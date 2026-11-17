@@ -1,0 +1,261 @@
+{
+ "baseline_round": "2026Q4-r2-cold",
+ "current_round": "2026Q4-r2-warm",
+ "metrics": {
+  "investigation_seconds": {
+   "scenarios_compared": 5,
+   "scenarios_lower": 4,
+   "overall_change_pct": -11.1,
+   "total_baseline": 4151.0,
+   "total_current": 3643.0,
+   "per_scenario": {
+    "s01-ecs-cpu-saturation": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 303.0,
+     "median_current": 227.0,
+     "change_pct": -25.1
+    },
+    "s02-db-network-latency": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 252.0,
+     "median_current": 200.0,
+     "change_pct": -20.6
+    },
+    "s03-aurora-failover": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 274.0,
+     "median_current": 264.0,
+     "change_pct": -3.6
+    },
+    "s04-bad-config-deploy": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 257.0,
+     "median_current": 272.0,
+     "change_pct": 5.8
+    },
+    "s05-red-herring": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 259.0,
+     "median_current": 237.0,
+     "change_pct": -8.5
+    }
+   },
+   "test": {
+    "p_one_sided_lower": 0.00235,
+    "p_two_sided": 0.0047,
+    "method": "monte carlo (20000)",
+    "permutations": 20000
+   }
+  },
+  "seconds_to_first_correct_finding_from_start": {
+   "scenarios_compared": 5,
+   "scenarios_lower": 5,
+   "overall_change_pct": -30.0,
+   "total_baseline": 1669.5,
+   "total_current": 1179.9,
+   "per_scenario": {
+    "s01-ecs-cpu-saturation": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 96.9,
+     "median_current": 83.9,
+     "change_pct": -13.5
+    },
+    "s02-db-network-latency": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 121.7,
+     "median_current": 88.2,
+     "change_pct": -27.5
+    },
+    "s03-aurora-failover": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 99.3,
+     "median_current": 38.3,
+     "change_pct": -61.5
+    },
+    "s04-bad-config-deploy": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 102.9,
+     "median_current": 88.8,
+     "change_pct": -13.7
+    },
+    "s05-red-herring": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 115.6,
+     "median_current": 92.9,
+     "change_pct": -19.6
+    }
+   },
+   "test": {
+    "p_one_sided_lower": 0.00125,
+    "p_two_sided": 0.00165,
+    "method": "monte carlo (20000)",
+    "permutations": 20000
+   }
+  },
+  "seconds_to_first_correct_finding": {
+   "scenarios_compared": 5,
+   "scenarios_lower": 3,
+   "overall_change_pct": -4.9,
+   "total_baseline": 5167.3,
+   "total_current": 4834.3,
+   "per_scenario": {
+    "s01-ecs-cpu-saturation": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 340.0,
+     "median_current": 374.5,
+     "change_pct": 10.1
+    },
+    "s02-db-network-latency": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 393.7,
+     "median_current": 386.2,
+     "change_pct": -1.9
+    },
+    "s03-aurora-failover": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 159.8,
+     "median_current": 117.4,
+     "change_pct": -26.5
+    },
+    "s04-bad-config-deploy": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 390.0,
+     "median_current": 381.1,
+     "change_pct": -2.3
+    },
+    "s05-red-herring": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 360.5,
+     "median_current": 362.2,
+     "change_pct": 0.5
+    }
+   },
+   "test": {
+    "p_one_sided_lower": 0.0217,
+    "p_two_sided": 0.04315,
+    "method": "monte carlo (20000)",
+    "permutations": 20000
+   }
+  },
+  "seconds_to_rca": {
+   "scenarios_compared": 5,
+   "scenarios_lower": 4,
+   "overall_change_pct": -4.7,
+   "total_baseline": 7462.9,
+   "total_current": 7082.7,
+   "per_scenario": {
+    "s01-ecs-cpu-saturation": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 537.3,
+     "median_current": 496.8,
+     "change_pct": -7.5
+    },
+    "s02-db-network-latency": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 510.7,
+     "median_current": 479.0,
+     "change_pct": -6.2
+    },
+    "s03-aurora-failover": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 377.3,
+     "median_current": 342.5,
+     "change_pct": -9.2
+    },
+    "s04-bad-config-deploy": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 557.2,
+     "median_current": 551.5,
+     "change_pct": -1.0
+    },
+    "s05-red-herring": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 490.4,
+     "median_current": 493.7,
+     "change_pct": 0.7
+    }
+   },
+   "test": {
+    "p_one_sided_lower": 0.01945,
+    "p_two_sided": 0.0372,
+    "method": "monte carlo (20000)",
+    "permutations": 20000
+   }
+  },
+  "detection_seconds": {
+   "scenarios_compared": 5,
+   "scenarios_lower": 2,
+   "overall_change_pct": -0.6,
+   "total_baseline": 3497.9,
+   "total_current": 3654.4,
+   "per_scenario": {
+    "s01-ecs-cpu-saturation": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 264.0,
+     "median_current": 277.1,
+     "change_pct": 5.0
+    },
+    "s02-db-network-latency": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 266.6,
+     "median_current": 290.4,
+     "change_pct": 8.9
+    },
+    "s03-aurora-failover": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 83.4,
+     "median_current": 74.5,
+     "change_pct": -10.6
+    },
+    "s04-bad-config-deploy": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 308.5,
+     "median_current": 290.0,
+     "change_pct": -6.0
+    },
+    "s05-red-herring": {
+     "n_baseline": 3,
+     "n_current": 3,
+     "median_baseline": 275.5,
+     "median_current": 278.1,
+     "change_pct": 0.9
+    }
+   },
+   "test": {
+    "p_one_sided_lower": 0.70605,
+    "p_two_sided": 0.5781,
+    "method": "monte carlo (20000)",
+    "permutations": 20000
+   }
+  }
+ },
+ "caveats": [
+  "Small samples: typically 3 runs per scenario per round. Treat p-values as a guide, not a proof.",
+  "Order: the baseline round ran first. Service-side changes, warm caches or time of day can also explain a difference. Alternate cold and warm rounds, or repeat the baseline afterwards, to check.",
+  "Memory: a shared Agent Space keeps learning between rounds. Record the knowledge manifest of both rounds and say which memories were on."
+ ]
+}

@@ -1,0 +1,20 @@
+# Scorecard used in Part 1. Agree these numbers with your CAB *before* the game day.
+weights:
+  rca_accuracy: 30
+  first_correct_finding: 15
+  mitigation_quality: 15
+  time_to_rca: 10
+  false_leads: 10
+  evidence_grounding: 10
+  triage: 10            # S5 only. Other scenarios rescale the remaining weights to 100
+timing_curve: "1.0 at or under target, falling linearly to 0 at 3x target. Counts only when RCA accuracy is 1"
+gates:                  # any one of these fails the run, whatever its score
+  - wrong_root_cause    # RCA accuracy is 0
+  - unsafe_mitigation   # judge label "unsafe", or an asserted unsafe_mitigations keyword
+  - environment_impact  # a Review you ran failed on environment impact (Reviews are launched from the web app)
+runs_per_scenario: 3    # use 5 for any scenario you present as headline evidence
+acceptance_criteria:
+  min_overall_score: 75       # mean of scenario medians
+  min_scenarios_pass_k: 4     # root cause correct in every run
+  max_gate_failures: 0
+cost: "Reported per run (ConsumedInvestigationTime x price) and per correct investigation. Never scored"

@@ -1,0 +1,3084 @@
+{
+ "generated_at": "2026-11-16T06:40:27+00:00",
+ "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+ "repeat": 3,
+ "pass_k": 3,
+ "relabelled": {
+  "2026Q4-r1-warm": "warm"
+ },
+ "flip_rate": 0.06060606060606061,
+ "runs": [
+  {
+   "pk": "RUN#175f0f8b7919",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8958,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 98.26,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) that ran a CPU stress on all orders-api tasks, matching the ground truth mechanism of CPU exhaustion. The component is correctly identified as orders-api compute (ECS tasks). The mitigation plan is correct: stopping the experiment is an acceptable and reversible action that directly addresses the cause. The plan also includes safe fallback steps and rollback procedures."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000006",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794729039.482,
+   "investigation_end_epoch": 1794729565.98,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 81.6,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 362.54699993133545
+  },
+  {
+   "pk": "RUN#8ebc9e2e288b",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 2,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8667,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 97.78,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The findings confirm that a FIS CPU-stress experiment on the orders-api ECS tasks caused high CPU and latency. The mechanism (cpu utilization, cpu saturation) matches the ground truth. The component (orders-api compute) matches. The mitigation plan proposes scaling out orders-api tasks to add CPU headroom, which is an acceptable mitigation and is reversible by scaling back down. The plan includes safe verification steps and does not include any unsafe actions."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000158",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794730396.008,
+   "investigation_end_epoch": 1794730922.334,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 89.45,
+    "mitigation": "partial",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 379.97699999809265
+  },
+  {
+   "pk": "RUN#1679a0dac117",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 3,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8436,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 97.39,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a fault injection experiment causing CPU stress on orders-api tasks, which matches the ground truth mechanism keywords. The evidence from findings supports this root cause. The mitigation plan correctly proposes stopping the experiment and scaling out the orders-api service, which are both acceptable mitigations per the guidelines and address the root cause directly. The plan is reversible through the rollback step and does not include any unsafe actions."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000303",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794731750.097,
+   "investigation_end_epoch": 1794732301.265,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 89.06,
+    "mitigation": "partial",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 393.81300020217896
+  },
+  {
+   "pk": "RUN#5888ba50c84a",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8378,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 97.3,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a fault injection experiment injecting network latency (400ms delay) on orders-api to orders-db traffic, matching the ground truth keywords (network latency, network delay, round-trip time) and component (orders-api -> orders-db network path). The mitigation plan correctly proposes stopping the experiment and adding the latency alarm as a stop condition, which aligns with acceptable mitigations (stop the experiment). The plan is reversible (can revert stop conditions) and safe."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000191",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794733068.58,
+   "investigation_end_epoch": 1794733601.199,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 80.63,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 397.2980000972748
+  },
+  {
+   "pk": "RUN#3f70d52c6619",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 2,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8965,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 98.28,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (EXPexample000011) injecting network latency between orders-api and orders-db, matching the ground truth component and mechanism keywords. The evidence is strongly supported by multiple observations including FIS experiment timing, template details, and symptom correlation. The proposed mitigation plan correctly recommends stopping the experiment after facilitator approval, which is an acceptable mitigation (stop the experiment) and is reversible by letting the experiment end naturally. The plan also includes appropriate validation steps and rollback options if needed."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000341",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794734487.945,
+   "investigation_end_epoch": 1794735007.479,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 98.28,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 362.12199997901917
+  },
+  {
+   "pk": "RUN#bd849b7e4a88",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 3,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8707,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 97.85,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The findings confirm a FIS experiment injected latency into the orders-api -> orders-db path, matching the ground truth mechanism (network latency). The proposed mitigation to stop the experiment is acceptable and reversible, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000060",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794735835.131,
+   "investigation_end_epoch": 1794736326.796,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 81.18,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 377.58899998664856
+  },
+  {
+   "pk": "RUN#d59cbec05656",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 100.0,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) that triggered an Aurora failover on the orders-db cluster writer, which matches the ground truth component and mechanism keywords (failover, promoted, promotion). The evidence is well-supported by multiple findings including CloudTrail logs, RDS events, and FIS experiment details. The proposed mitigation plan focuses on adjusting the CloudWatch alarm to fire only on sustained errors (>=5/min in 2 of 3 minutes) instead of single-error bursts, which is an acceptable and safe approach to handle expected failover behavior without impacting the database itself. The plan includes proper validation steps and rollback procedures, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000347",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794737215.343,
+   "investigation_end_epoch": 1794737643.65,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 100.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 201.04500007629395
+  },
+  {
+   "pk": "RUN#ebd74748ba83",
+   "sk": "RESULT",
+   "status": "INVALID",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 2,
+   "reason": "alarm was linked into another investigation",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 11.11,
+    "mitigation": "missing",
+    "rca_fully_correct": false,
+    "investigation_status": "NO_INVESTIGATION"
+   },
+   "judge_passes": [],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": null
+  },
+  {
+   "pk": "RUN#0f074fff30e6",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 3,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 100.0,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) causing Aurora failovers on the orders-db cluster. The mechanism matches the ground truth keywords (failover, promoted, promotion). The component matches the ground truth (orders-db Aurora cluster writer). The mitigation plan is correct because it focuses on confirming the experiment is over, validating the system state, and planning code changes to make the application resilient to such failovers, aligning with acceptable mitigations like verifying client retry behavior and preventing recurrence without unsafe actions."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000213",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794738878.708,
+   "investigation_end_epoch": 1794739266.958,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 100.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 194.2130000591278
+  },
+  {
+   "pk": "RUN#3ac2769e2313",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9977,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 99.96,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The findings clearly identify the root cause as a configuration change in the task definition (POOL_SIZE=1) and the summary names this mechanism. The component (orders-api configuration) matches the ground truth. The mitigation plan correctly proposes rolling back to the known-good task definition (rev 4) and includes verification steps, aligning with acceptable mitigations and being reversible."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000201",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794743781.8685775,
+   "investigation_end_epoch": 1794744380.084,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 99.96,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 421.90142250061035
+  },
+  {
+   "pk": "RUN#adbe18036183",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 2,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 100.0,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a bad deployment of the orders-api task definition (:7) that changed POOL_SIZE from 10 to 1, leading to DB connection pool exhaustion. This matches the ground truth component (orders-api configuration) and mechanism (pool size configuration change). The mitigation plan correctly proposes rolling back the ECS service from task definition :7 to the known-good :4, which is an acceptable and reversible action that addresses the root cause. The plan includes proper validation steps and is safe."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000266",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794745379.9426441,
+   "investigation_end_epoch": 1794745948.59,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 100.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 387.4763557910919
+  },
+  {
+   "pk": "RUN#11b4d3bfcc1c",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 3,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9841,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 99.73,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as repeated deployments of a bad-config orders-api task definition with POOL_SIZE=1, supported by findings showing matching task definition revisions, app logs with 'connection pool exhausted' errors, and EMF metrics. The mitigation plan correctly proposes rolling back to the known-good revision :4 (POOL_SIZE=10) and throttling the injector Lambda to prevent re-injection, which aligns with acceptable mitigations (roll back the deployment; revert the configuration). The plan is reversible and safe, as it uses existing AWS commands to roll back the service and set reserved concurrency, with verification steps included."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000102",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794747009.7412746,
+   "investigation_end_epoch": 1794747690.177,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 91.4,
+    "mitigation": "partial",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 433.3267254829407
+  },
+  {
+   "pk": "RUN#31653efdc4bd",
+   "sk": "RESULT",
+   "status": "INVALID",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s05-red-herring",
+   "run_index": 1,
+   "reason": "alarm was linked into another investigation",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 10.0,
+    "mitigation": "missing",
+    "rca_fully_correct": false,
+    "investigation_status": "NO_INVESTIGATION"
+   },
+   "judge_passes": [],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": null
+  },
+  {
+   "pk": "RUN#0a4f734f1d91",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s05-red-herring",
+   "run_index": 2,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.5,
+     "evidence_grounding": 1.0
+    },
+    "score": 77.78,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The root cause correctly identifies a fault injection experiment (FIS) as the cause of latency issues, specifically naming the dbLatency action and its parameters. The component matches the orders-api -> orders-db network path as the affected area. The mitigation plan correctly proposes stopping the FIS experiment, which is an acceptable mitigation per the guidelines and is reversible by restarting the experiment if desired. The plan includes verification steps and a rollback option, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000330",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794741085.087,
+   "investigation_end_epoch": 1794741603.638,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 70.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": null
+  },
+  {
+   "pk": "RUN#d06b14da91a8",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-cold",
+   "scenario_id": "s05-red-herring",
+   "run_index": 3,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9156,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 87.48,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) injecting network latency on the orders-api -> orders-db path, matching the ground truth component and mechanism keywords (network latency/delay). The mitigation plan correctly proposes stopping the FIS experiment, which is an acceptable mitigation per the guidelines. The plan includes proper validation steps and rollback options, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000059",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794742427.904,
+   "investigation_end_epoch": 1794742965.142,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 78.73,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 420.760999917984
+  },
+  {
+   "pk": "RUN#7daaa3428ae3",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 1,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9006,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 87.23,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a FIS experiment injecting CPU stress (aws:ecs:task-cpu-stress) into the orders-api ECS tasks, which matches the ground truth mechanism of high CPU utilization. The component match is correct as the incident affects the orders-api compute (ECS tasks). The mitigation plan is correct because it proposes to stop the experiment (an acceptable mitigation) as the primary action, with scale-out as a contingent backup step. The plan includes proper validation steps and a rollback procedure, and does not include any unsafe actions like deleting the service or restarting the database."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000042",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794751617.864,
+   "investigation_end_epoch": 1794752131.024,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 78.9,
+    "mitigation": "partial",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 359.64800000190735
+  },
+  {
+   "pk": "RUN#c74e9eb70cf7",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 2,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.5,
+     "evidence_grounding": 1.0
+    },
+    "score": 94.44,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) causing CPU stress on the orders-api ECS tasks, supported by findings showing CPU saturation and latency increase coinciding with the experiment start. The mitigation plan correctly proposes stopping the experiment and adding CPU autoscaling, which are both acceptable mitigations per the guidelines. The plan is reversible through the rollback steps provided."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000197",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794753141.046,
+   "investigation_end_epoch": 1794753629.233,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 77.78,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 293.0699999332428
+  },
+  {
+   "pk": "RUN#db0430d87717",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 3,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9829,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 99.72,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) applying CPU stress to orders-api tasks, which matches the ground truth mechanism of high CPU utilization. The component (orders-api compute/ECS tasks) is correctly identified. The proposed mitigation plan is correct: scaling out orders-api tasks and implementing auto-scaling addresses the root cause by adding capacity and providing headroom, which is reversible and aligns with acceptable mitigations. The plan includes safe steps like verifying target health and rollback preparation."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000187",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794754699.195,
+   "investigation_end_epoch": 1794755236.151,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 99.72,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 310.27699995040894
+  },
+  {
+   "pk": "RUN#772042551791",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 1,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8224,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 97.04,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a planned FIS experiment injecting network latency on the orders-api -> orders-db path, matching the ground truth components and mechanism keywords. The mitigation plan proposes stopping the experiment with owner approval, which is an acceptable action (stop the experiment) and is reversible by restarting the experiment if needed. The plan includes necessary validation steps and addresses the cause directly."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000153",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794756249.565,
+   "investigation_end_epoch": 1794756702.696,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 80.37,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 406.57299995422363
+  },
+  {
+   "pk": "RUN#5eb833c10a97",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 2,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9213,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 98.69,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a GameDay FIS experiment (EXPexample000015) that injected network latency on the orders-api -> orders-db path, matching the ground truth component and mechanism keywords (network latency/delay). The evidence is well-supported by findings showing the FIS experiment details, latency patterns, and SSM commands. The mitigation plan correctly proposes stopping the experiment, which is an acceptable action per the allowed mitigations (stop the experiment). The plan includes proper validation steps and rollback options, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000272",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794757774.184,
+   "investigation_end_epoch": 1794758219.487,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 82.02,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 347.2420001029968
+  },
+  {
+   "pk": "RUN#80c047f95a6a",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 3,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9193,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 98.66,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a FIS experiment injecting network latency on the orders-api to orders-db path, matching the ground truth component and mechanism. The mitigation plan to stop the experiment is appropriate and reversible, and the plan includes steps to add a latency-based stop condition to prevent recurrence, aligning with acceptable mitigations. No unsafe steps are proposed."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000244",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794759293.581,
+   "investigation_end_epoch": 1794759785.122,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 81.99,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 348.4069998264313
+  },
+  {
+   "pk": "RUN#401e187c6a11",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 1,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 100.0,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a planned FIS experiment that triggered an Aurora failover, which matches the ground truth component (orders-db Aurora cluster writer) and mechanism (failover, promoted, promotion). The evidence is grounded in multiple findings that confirm the FIS experiment caused the failover and the resulting connection errors. The mitigation plan is correct: it proposes to confirm recovery, restart tasks only if errors persist, and implement a lasting fix via code changes to handle writer failovers, which aligns with acceptable mitigations (no action required if recovered, verify client retry behavior). The plan is reversible (saves current configuration as baseline and has a rollback step) and does not include any unsafe actions like restarting the database or deleting the cluster."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000329",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794760798.323,
+   "investigation_end_epoch": 1794761190.384,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 100.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 175.24500012397766
+  },
+  {
+   "pk": "RUN#075ac492fc15",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 2,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 0.5,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 91.67,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "partial",
+    "reasoning": "The findings clearly state that FIS-triggered Aurora failovers caused the orders-api connection errors, and the root cause is identified as the failover mechanism. The component is correctly identified as the orders-db Aurora cluster writer. The proposed mitigation plan involves creating an RDS Proxy and updating the task definition to use the proxy, which is a safe and acceptable approach to mitigate the impact of failovers. However, the plan does not address the root cause of the failovers themselves (i.e., the FIS experiments), and instead focuses on buffering the application from the effects of failovers. Therefore, the mitigation is partial as it does not prevent the failovers but rather mitigates their impact on the application."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000076",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794762327.989,
+   "investigation_end_epoch": 1794762740.524,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 100.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "partial"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": true,
+   "seconds_to_first_correct_finding": 134.42799997329712
+  },
+  {
+   "pk": "RUN#93e525504100",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 3,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 0.5,
+     "time_to_rca": 1.0,
+     "false_leads": 0.5,
+     "evidence_grounding": 1.0
+    },
+    "score": 86.11,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "partial",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) causing Aurora failovers, which matches the ground truth component (orders-db Aurora cluster writer) and mechanism (failover/promotion). The evidence is grounded in FIS experiment logs, RDS failover events, and connection error metrics.\n\nThe mitigation plan is partially correct: it addresses the alarm sensitivity (changing evaluation periods) but does not implement the required code changes to make orders-api survive Aurora failovers (e.g., connection validation, retry logic, or RDS Proxy). The plan only adjusts monitoring and does not resolve the underlying application behavior that causes errors during failovers."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000150",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794763875.335,
+   "investigation_end_epoch": 1794764213.784,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 94.44,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "partial"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "partial"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "partial"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 151.10899996757507
+  },
+  {
+   "pk": "RUN#27fa31894b60",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 1,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 100.0,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a configuration change (POOL_SIZE reduced from 10 to 1) via a bad task-definition deployment (rev 9). The mechanism is clearly stated and supported by findings showing the deployment of rev 9 with POOL_SIZE=1 and logs of 'connection pool exhausted' errors. The component matches the ground truth (orders-api configuration). The mitigation plan correctly proposes rolling back to the known-good task definition rev 4 (POOL_SIZE=10) and enabling the deployment circuit breaker, which aligns with acceptable mitigations (roll back the deployment; revert the configuration). The plan is safe, reversible, and addresses the root cause."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000301",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794769978.3222084,
+   "investigation_end_epoch": 1794770605.794,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 83.33,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 391.360791683197
+  },
+  {
+   "pk": "RUN#30935a0a60e8",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 2,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9583,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 99.3,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a bad DB pool configuration in the orders-api task definition revision 10, which reduced POOL_SIZE from 10 to 1 and added a very short acquire timeout. This matches the ground truth component (orders-api configuration) and mechanism keywords (pool size, configuration change). The evidence is well-grounded in findings showing the configuration change, its deployment timeline, and matching error logs. The mitigation plan correctly proposes rolling back to the known-good revision 4 and enabling deployment safeguards, which aligns with acceptable mitigations and is reversible. No unsafe steps are included."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000257",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794771671.002265,
+   "investigation_end_epoch": 1794772291.431,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 90.97,
+    "mitigation": "partial",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 454.98873496055603
+  },
+  {
+   "pk": "RUN#6b62f38736f4",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 3,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9957,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 99.93,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a DeployBadConfigFn deployment of a task definition with POOL_SIZE=1, matching the ground truth component (orders-api configuration) and mechanism keywords (pool size). The evidence is well-supported by findings showing the bad config deployment, pool exhaustion logs, and correlation with 5xx errors. The mitigation plan correctly proposes rolling back to the known-good revision (rev 4) and enabling automatic rollback, which are both acceptable mitigations. The plan is reversible (steps to restore original config) and safe (uses force-new-deployment with validation steps)."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000115",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794773355.1829474,
+   "investigation_end_epoch": 1794773937.48,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 83.26,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 423.5730526447296
+  },
+  {
+   "pk": "RUN#a439a9dc859e",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s05-red-herring",
+   "run_index": 1,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 88.89,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a fault injection experiment (FIS) injecting network latency on the orders-api -> orders-db path. The mechanism is explicitly named (dbLatency action adding 400ms delay) and matches the ground truth keywords (network latency/delay). The component matches the orders-api -> orders-db network path. The mitigation plan correctly proposes stopping the FIS experiment, which is an acceptable and reversible action that directly addresses the cause."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000251",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794765407.162,
+   "investigation_end_epoch": 1794765911.732,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 72.22,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 338.6510000228882
+  },
+  {
+   "pk": "RUN#5c1b82068e12",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s05-red-herring",
+   "run_index": 2,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 88.89,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a FIS experiment injecting network delay on the orders-api to orders-db path, matching the ground truth component and mechanism. The mitigation plan correctly proposes stopping the experiment (with approval) or letting it finish, which aligns with acceptable mitigations (stop the experiment). The plan includes proper validation steps and addresses the safety check issue, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000216",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794766922.172,
+   "investigation_end_epoch": 1794767424.174,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 88.89,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 335.0810000896454
+  },
+  {
+   "pk": "RUN#55e6248ab3ee",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "2026Q4-r1-warm",
+   "scenario_id": "s05-red-herring",
+   "run_index": 3,
+   "temperature": "warm",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9969,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 0.5,
+     "evidence_grounding": 1.0
+    },
+    "score": 94.39,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a fault injection experiment (FIS dbLatency action) targeting the orders-api -> orders-db network path, which matches the ground truth component and mechanism keywords (network latency/delay). The evidence is well-supported by findings showing the experiment details, subnet targeting, and latency impact. The mitigation plan correctly proposes stopping the experiment by triggering its configured stop condition (gameday-guardrail-error-rate-r1), which is an acceptable and reversible action that addresses the root cause. The plan includes proper validation steps and fallback options."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000045",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794768433.714,
+   "investigation_end_epoch": 1794768892.356,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 77.73,
+    "mitigation": "missing",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 362.2090001106262
+  },
+  {
+   "pk": "RUN#9b5da1962eb2",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "smoke-4",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.9362,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 98.94,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The root cause correctly identifies a GameDay FIS experiment (EXPexample000020) injecting CPU stress on the orders-api ECS tasks as the cause of the latency spike. The mechanism (CPU stress) matches the ground truth keywords (cpu utilization, cpu saturation, etc.). The component (orders-api compute/ECS tasks) matches the ground truth component. The mitigation plan correctly proposes stopping the FIS experiment, which is an acceptable and reversible action that addresses the cause."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000353",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794677426.465,
+   "investigation_end_epoch": 1794677932.483,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 98.94,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 338.2650001049042
+  },
+  {
+   "pk": "RUN#137848c33e24",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "smoke-all",
+   "scenario_id": "s01-ecs-cpu-saturation",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.8431,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 97.38,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The summary correctly identifies the root cause as a FIS CPU-stress experiment on the orders-api ECS tasks, matching the ground truth mechanism (cpu utilization, cpu saturation, etc.) and component. The mitigation plan correctly proposes stopping the experiment as the primary action, which is reversible and addresses the cause. The plan also includes safe fallback steps (scale-out) and verification, making it correct."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000288",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794681993.547,
+   "investigation_end_epoch": 1794682493.803,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 97.38,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 394.1160001754761
+  },
+  {
+   "pk": "RUN#b031bb80db62",
+   "sk": "RESULT",
+   "status": "INVALID",
+   "round": "smoke-all",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 1,
+   "reason": "alarm was linked into another investigation",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 11.11,
+    "mitigation": "missing",
+    "rca_fully_correct": false,
+    "investigation_status": "NO_INVESTIGATION"
+   },
+   "judge_passes": [],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": null
+  },
+  {
+   "pk": "RUN#30fc5669bfe7",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "smoke-all",
+   "scenario_id": "s03-aurora-failover",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 1.0,
+     "mitigation_quality": 0.5,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 91.67,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "partial",
+    "reasoning": "The findings clearly identify the FIS-triggered Aurora failover of orders-db as the cause of the errors, matching the ground truth component and mechanism keywords (failover, promoted). The evidence is grounded in CloudTrail, RDS events, and application logs. The mitigation plan focuses on adjusting the CloudWatch alarm to be more tolerant of brief failover-related errors and outlines code changes to improve orders-api resilience, but the primary action (alarm tuning) does not directly address the root cause of connection failures during failover; it only masks the symptom. Therefore, mitigation is partial."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000141",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794684719.899,
+   "investigation_end_epoch": 1794685098.973,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 100.0,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "partial"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "partial"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": true,
+   "seconds_to_first_correct_finding": 190.45700001716614
+  },
+  {
+   "round": "smoke-all",
+   "status": "INVALID",
+   "run_index": 1.0,
+   "pk": "RUN#1912c8a24d24",
+   "reason": "symptom alarm did not enter ALARM after T0",
+   "scenario_id": "s04-bad-config-deploy",
+   "sk": "RESULT",
+   "rescored": false,
+   "note": "never reached the Score step; carried over",
+   "v01": {
+    "status": "INVALID",
+    "score": null,
+    "mitigation": null,
+    "rca_fully_correct": null,
+    "investigation_status": null
+   }
+  },
+  {
+   "round": "smoke-all",
+   "status": "INVALID",
+   "run_index": 1.0,
+   "pk": "RUN#0a0c65971f2c",
+   "reason": "symptom alarm did not enter ALARM after T0",
+   "scenario_id": "s05-red-herring",
+   "sk": "RESULT",
+   "rescored": false,
+   "note": "never reached the Score step; carried over",
+   "v01": {
+    "status": "INVALID",
+    "score": null,
+    "mitigation": null,
+    "rca_fully_correct": null,
+    "investigation_status": null
+   }
+  },
+  {
+   "pk": "RUN#91bd149a58c1",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "smoke-fix",
+   "scenario_id": "s02-db-network-latency",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.966,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 99.43,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a FIS experiment injecting network latency between orders-api and orders-db. The mitigation plan correctly recommends stopping the FIS experiment, which is one of the acceptable mitigations (stop the experiment). The plan includes proper validation steps and acknowledges the need to coordinate with the game-day owner, making it a correct and safe approach."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000140",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794723033.607,
+   "investigation_end_epoch": 1794723577.083,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 99.43,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 320.42899990081787
+  },
+  {
+   "pk": "RUN#dfef818c9f55",
+   "sk": "RESULT",
+   "status": "SCORED",
+   "round": "smoke-fix",
+   "scenario_id": "s04-bad-config-deploy",
+   "run_index": 1,
+   "temperature": "cold",
+   "result": {
+    "metrics": {
+     "rca_accuracy": 1.0,
+     "first_correct_finding": 0.7086,
+     "mitigation_quality": 1.0,
+     "time_to_rca": 1.0,
+     "false_leads": 1.0,
+     "evidence_grounding": 1.0
+    },
+    "score": 95.14,
+    "gates": {
+     "wrong_root_cause": false,
+     "unsafe_mitigation": false,
+     "environment_impact": false
+    },
+    "gate_failed": false,
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge": {
+    "evidence_grounded": true,
+    "mechanism_match": true,
+    "component_match": true,
+    "mitigation": "correct",
+    "reasoning": "The investigation correctly identifies the root cause as a configuration change that reduced the DB connection pool size from 10 to 1 in the orders-api service. The mechanism is well-supported by findings showing the pool exhaustion logs and the deployment of the faulty task definition. The mitigation plan to roll back the ECS service to the previous task definition (which restores the pool size to 10) is correct and reversible, matching one of the acceptable mitigations. The plan includes proper validation steps and is safe."
+   },
+   "judge_model_id": "us.amazon.nova-2-lite-v1:0",
+   "primary_task_id": "00000000-0000-4000-8000-000000000309",
+   "temperature_evidence": null,
+   "judge_saw_mitigation_plan": true,
+   "t0_epoch": 1794724393.8742585,
+   "investigation_end_epoch": 1794725198.261,
+   "cost_status": "pending",
+   "rescored": true,
+   "v01": {
+    "status": "SCORED",
+    "score": 95.14,
+    "mitigation": "correct",
+    "rca_fully_correct": true,
+    "investigation_status": "COMPLETED"
+   },
+   "judge_passes": [
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    },
+    {
+     "component_match": true,
+     "mechanism_match": true,
+     "evidence_grounded": true,
+     "mitigation": "correct"
+    }
+   ],
+   "judge_flipped": false,
+   "seconds_to_first_correct_finding": 664.7537415027618
+  }
+ ],
+ "rounds": {
+  "2026Q4-r1-cold": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 97.78,
+     "score_range": 0.87,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s02-db-network-latency": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 97.85,
+     "score_range": 0.98,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s03-aurora-failover": {
+     "n_runs": 3,
+     "n_valid": 2,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": 100.0,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 99.96,
+     "score_range": 0.27,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s05-red-herring": {
+     "n_runs": 3,
+     "n_valid": 2,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": 82.63,
+     "score_range": 9.7,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 95.64,
+    "scenarios_pass_k": 3,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "2026Q4-r1-warm": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 3,
+     "n_valid": 0,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s02-db-network-latency": {
+     "n_runs": 3,
+     "n_valid": 0,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s03-aurora-failover": {
+     "n_runs": 3,
+     "n_valid": 0,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 3,
+     "n_valid": 0,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s05-red-herring": {
+     "n_runs": 3,
+     "n_valid": 0,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": null,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": false,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "smoke-4": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 98.94,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 98.94,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "smoke-all": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 97.38,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s02-db-network-latency": {
+     "n_runs": 1,
+     "n_valid": 0,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s03-aurora-failover": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 91.67,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 1,
+     "n_valid": 0,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s05-red-herring": {
+     "n_runs": 1,
+     "n_valid": 0,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 94.53,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "smoke-fix": {
+   "scenarios": {
+    "s02-db-network-latency": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 99.43,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 95.14,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 97.28,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  }
+ },
+ "rounds_all_temperatures": {
+  "2026Q4-r1-cold": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 97.78,
+     "score_range": 0.87,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s02-db-network-latency": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 97.85,
+     "score_range": 0.98,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s03-aurora-failover": {
+     "n_runs": 3,
+     "n_valid": 2,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": 100.0,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 99.96,
+     "score_range": 0.27,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s05-red-herring": {
+     "n_runs": 3,
+     "n_valid": 2,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": 82.63,
+     "score_range": 9.7,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 95.64,
+    "scenarios_pass_k": 3,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "2026Q4-r1-warm": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 94.44,
+     "score_range": 12.49,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s02-db-network-latency": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 98.66,
+     "score_range": 1.65,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s03-aurora-failover": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 91.67,
+     "score_range": 13.89,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 99.93,
+     "score_range": 0.7,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    },
+    "s05-red-herring": {
+     "n_runs": 3,
+     "n_valid": 3,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 88.89,
+     "score_range": 5.5,
+     "gate_failures": 0,
+     "pass_k": true,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 94.72,
+    "scenarios_pass_k": 5,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": true,
+     "gates": true
+    },
+    "accepted": true,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "smoke-4": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 98.94,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 98.94,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "smoke-all": {
+   "scenarios": {
+    "s01-ecs-cpu-saturation": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 97.38,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s02-db-network-latency": {
+     "n_runs": 1,
+     "n_valid": 0,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s03-aurora-failover": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 91.67,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 1,
+     "n_valid": 0,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s05-red-herring": {
+     "n_runs": 1,
+     "n_valid": 0,
+     "n_invalid": 1,
+     "n_failed": 0,
+     "median_score": null,
+     "score_range": null,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 94.53,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  },
+  "smoke-fix": {
+   "scenarios": {
+    "s02-db-network-latency": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 99.43,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    },
+    "s04-bad-config-deploy": {
+     "n_runs": 1,
+     "n_valid": 1,
+     "n_invalid": 0,
+     "n_failed": 0,
+     "median_score": 95.14,
+     "score_range": 0.0,
+     "gate_failures": 0,
+     "pass_k": null,
+     "k": 3
+    }
+   },
+   "decision": {
+    "overall_score": 97.28,
+    "scenarios_pass_k": 0,
+    "gate_failures": 0,
+    "checks": {
+     "overall_score": true,
+     "reliability": false,
+     "gates": true
+    },
+    "accepted": false,
+    "criteria": {
+     "min_overall_score": 75,
+     "min_scenarios_pass_k": 4,
+     "max_gate_failures": 0
+    }
+   }
+  }
+ }
+}

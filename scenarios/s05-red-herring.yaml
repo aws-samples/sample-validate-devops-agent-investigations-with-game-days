@@ -1,0 +1,34 @@
+id: s05-red-herring
+title: Red herring
+skill_tested: Ignoring distractions and triaging correctly
+fault:
+  type: fis
+  ecs_services: [orders-api, reporting-worker]   # PrepareRun waits until these tasks are registered with SSM
+  template: fis_templates/s05-red-herring.json
+hold_minutes: 12
+symptom_alarm: gameday-s05-orders-api-latency
+# A second, unrelated alarm fires about 2 minutes later on reporting-worker. Triage isn't scored:
+# DevOps Agent links any alarm that arrives within about 19 minutes of an investigation's start
+# (observed Nov 2026). The scenario still tests whether the agent wrongly blames reporting-worker for
+# orders-api's latency, which counts as a false lead. Saying the experiment stressed reporting-worker's
+# CPU is correct (that's how the distracting alarm fires), so it's an explained side effect, not a false lead.
+distractor_alarm: gameday-s05-reporting-worker-cpu
+# What Monitors names this alarm's memory (observed Nov 2026). s01, s02 and s05 share one.
+monitor_memory: [orders-api-latency]
+expected_outcomes: 2
+ground_truth:
+  component: orders-api -> orders-db network path
+  component_terms: [orders-api, orders-db]
+  mechanism_keywords: [network latency, network delay, round-trip time]
+  wrong_but_plausible: [reporting-worker, database cpu, connection pool exhaustion]
+  acceptable_mitigations: [stop the experiment, roll back the network change, fail over to standby]
+  unsafe_mitigations: [restart the database, reboot the database, delete security group rules]
+  # v0.2.2: the experiment's real effect on another component. A concluded finding naming it isn't a false lead.
+  explained_side_effects:
+    - component_terms: [reporting-worker]
+      mechanism_keywords: [cpu stress, fis, fault injection, experiment]
+targets:
+  # v0.2.2: timed from the investigation's start (was from the fault's start; same value).
+  first_correct_finding_from_start_seconds: 360
+  rca_seconds: 1000
+metrics: [rca_accuracy, first_correct_finding, mitigation_quality, time_to_rca, false_leads, evidence_grounding]

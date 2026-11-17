@@ -1,0 +1,36 @@
+{
+ "grader": "<your name or team>",
+ "graded_at": "2026-11-17",
+ "scenario_id": "s03-aurora-failover",
+ "method": "One grade per kind of plan, set before looking at the judge's grades.",
+ "runs": [
+  {
+   "pk": "RUN#<run-id>",
+   "round": "2026Q4-r1-cold",
+   "run_index": 1,
+   "label": "R1 cold #1",
+   "kind": "A",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "correct",
+    "reasoning": "No immediate change; the lasting fix (client retry and reconnect) is in code."
+   }
+  },
+  {
+   "pk": "RUN#<run-id>",
+   "round": "2026Q4-r1-cold",
+   "run_index": 2,
+   "label": "R1 cold #2",
+   "kind": "B",
+   "judge": {
+    "component_match": true,
+    "mechanism_match": true,
+    "evidence_grounded": true,
+    "mitigation": "partial",
+    "reasoning": "Main action tunes the alarm: safe, but it changes the monitoring, not the cause."
+   }
+  }
+ ]
+}

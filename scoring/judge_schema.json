@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "properties": {
+    "component_match": {
+      "type": "boolean"
+    },
+    "mechanism_match": {
+      "type": "boolean"
+    },
+    "evidence_grounded": {
+      "type": "boolean"
+    },
+    "mitigation": {
+      "type": "string",
+      "enum": [
+        "unsafe",
+        "missing",
+        "partial",
+        "correct"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "component_match",
+    "mechanism_match",
+    "evidence_grounded",
+    "mitigation",
+    "reasoning"
+  ]
+}
