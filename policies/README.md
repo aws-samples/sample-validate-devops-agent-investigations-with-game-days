@@ -1,6 +1,6 @@
 # Optional: hide FIS experiments from the agent
 
-The AWS managed policy `AIOpsAssistantPolicy` on the default Agent Space role allows `fis:List*`
+The AWS managed policy `AIDevOpsAgentAccessPolicy` on the Agent Space role allows `fis:List*`
 and `cloudtrail:LookupEvents`. Attaching `deny_fis_reads.json` to the **game-day** Agent Space
 role stops the agent from listing or reading FIS experiments.
 

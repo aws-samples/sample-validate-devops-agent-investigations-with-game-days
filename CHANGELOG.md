@@ -2,6 +2,17 @@
 
 Entries mention result files under `results/` from our November 2026 runs. Those files aren't in this repository.
 
+## v0.2.8 (23 November 2026)
+
+### Fixed
+
+* **`policies/README.md` names the right managed policy.** It said the Agent Space role's managed policy was
+  `AIOpsAssistantPolicy`, which is CloudWatch's AI Operations Assistant policy. The DevOps Agent documentation
+  attaches `AIDevOpsAgentAccessPolicy`, and so did our game-day Agent Space role: CloudTrail shows it attached when
+  the role was created on 14 November 2026, with no policy changes since. Both policies allow `fis:List*` and
+  `cloudtrail:LookupEvents`, so `deny_fis_reads.json` and the advice around it are unchanged. Documentation only; no
+  code changes. Found in the AWS DevOps Agent team's review of the blog drafts.
+
 ## v0.2.7 (18 November 2026)
 
 ### Security
