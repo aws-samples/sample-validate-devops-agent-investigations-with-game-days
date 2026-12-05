@@ -1,4 +1,4 @@
-# Quarterly DevOps Agent impact report (synthetic example, not measured results)
+# Quarterly AWS Ops Agent impact report (synthetic example, not measured results)
 
 | Measure | Value |
 |---|---|

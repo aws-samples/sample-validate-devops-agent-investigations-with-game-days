@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-TITLE = "DevOps Agent game day: deploy and run"
+TITLE = "AWS Ops Agent game day: deploy and run"
 STYLE = """
 @page { size: A4; margin: 14mm 12mm 16mm;
   @bottom-center { content: counter(page) " / " counter(pages); font: 8pt Helvetica, sans-serif; color: #777; } }

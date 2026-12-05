@@ -15,6 +15,12 @@ own, and exact matching missed them. Matching now ignores hyphens, underscores a
 check can still miss a memory named differently, so before each run PrepareRun also records every active
 memory, whatever its name or store (active_memories). The label rules don't use that record.
 
+v0.2.9 (AWS Ops Agent, formerly AWS DevOps Agent): the round's manifest also records the Agent Space's settings
+(agentspace.settings: whether directed actions are on, how many accounts have an elevated role), a count of assets
+by type, and a cold-round check of every memory store (cold_round_check). Since December 2026 the agent also keeps
+Grader and operator ratings as memories, and you can import runbooks and postmortems into custom stores, so the
+monitors store is no longer the only way earlier rounds can reach a cold round. The cold/warm label is unchanged.
+
 Every call is best-effort. If the API fails, the label is "unknown", never "cold".
 """
 from __future__ import annotations
@@ -23,7 +29,7 @@ import datetime as dt
 import json
 import re
 
-from gameday import matching
+from gameday import agentspace, matching
 
 LEARNING_STORE_HINTS = ("monitor", "reflection")
 INACTIVE_VALUES = {"inactive", "disabled", "off", "false"}
@@ -90,6 +96,13 @@ def build_manifest(agent, agent_space_id: str, judge_model_id: str, extra: dict 
                 "agent_space_id": agent_space_id, "judge_model_id": judge_model_id, **(extra or {})}
     assets, err = _safe(list_all_assets, agent, agent_space_id)
     manifest["assets"] = f"unavailable ({err})" if err else [_short(a) for a in assets]
+    if not err:
+        counts: dict = {}
+        for a in assets:
+            counts[str(a.get("assetType"))] = counts.get(str(a.get("assetType")), 0) + 1
+        manifest["asset_counts"] = counts
+        manifest["cold_round_check"] = cold_round_check(assets)
+    manifest["agent_space_settings"] = agentspace.settings(agent, agent_space_id)
     return manifest
 
 
@@ -159,3 +172,56 @@ def memory_temperature(agent, agent_space_id: str, alarm_name: str, monitor_keys
     """Returns (label, evidence). label is 'warm', 'cold' or 'unknown'."""
     label, evidence, _ = memory_state(agent, agent_space_id, alarm_name, monitor_keys)
     return label, evidence
+
+
+# ---- Cold-round check (v0.2.9) --------------------------------------------------------------------------------
+# What to do with each kind of memory store before a cold round. Monitors and reflections hold what the agent
+# learned from earlier rounds' incidents and feedback, so they must be off. Tool-use, directive and custom stores
+# can hold game-day lessons too: check what's in them. Topology and dependency stores describe the environment,
+# which a cold round should still know, so they stay on.
+COLD_ROUND_ACTIONS = {"monitors": "switch off", "reflections": "switch off", "tool-use": "review",
+                      "directives": "review", "understanding": "keep on", "custom": "review"}
+
+
+def store_kind(name) -> str:
+    k = _key(name or "")
+    if "monitor" in k:
+        return "monitors"
+    if "reflection" in k:
+        return "reflections"
+    if "tooluse" in k:
+        return "tool-use"
+    if "directive" in k:
+        return "directives"
+    if any(h in k for h in ("understanding", "topology", "dependenc")):
+        return "understanding"
+    return "custom"
+
+
+def cold_round_check(assets: list[dict]) -> list[dict]:
+    """One row per memory store: its kind, whether it's on, how many of its memories are active, the action for a
+    cold round, and ok=False when a store that must be off is on. A store counts as off when the store itself is
+    inactive, or when it has memories and all of them are inactive (the console toggles we used in November 2026
+    set each memory's status). An empty monitors or reflections store that is on still fails: its learning task can
+write to it during the round. Memories without a store ID aren't counted."""
+    memories = [a for a in assets if a.get("assetType") == "memory"]
+    rows = []
+    for st in sorted((a for a in assets if a.get("assetType") == "memory_store"),
+                     key=lambda a: str((a.get("metadata") or {}).get("name") or a.get("assetId"))):
+        name = (st.get("metadata") or {}).get("name") or str(st.get("assetId"))
+        mine = [m for m in memories if str(_store_id(m)) == str(st.get("assetId"))]
+        active = [m for m in mine if not _is_inactive(m)]
+        on = not _is_inactive(st) and (not mine or bool(active))
+        kind = store_kind(name)
+        action = COLD_ROUND_ACTIONS[kind]
+        rows.append({"store": st.get("assetId"), "name": name, "kind": kind, "on": on, "memories": len(mine),
+                     "active_memories": len(active), "action": action,
+                     "ok": not (on and action == "switch off")})
+    return rows
+
+
+def cold_round_ready(rows: list[dict]) -> tuple[bool, list[str], list[str]]:
+    """(ready, stores to switch off, stores to review). Ready when no monitors or reflections store is on."""
+    off = [r["name"] for r in rows if not r["ok"]]
+    review = [r["name"] for r in rows if r["action"] == "review" and r["on"] and r["active_memories"]]
+    return not off, off, review

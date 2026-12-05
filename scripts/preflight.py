@@ -5,6 +5,8 @@
       --secret-name gameday/devops-agent-webhook
 
 Read-only, except for one small judge call to Amazon Bedrock (a fraction of a cent).
+
+v0.2.9: also warns if directed actions are enabled in the Agent Space (AWS Ops Agent, formerly AWS DevOps Agent).
 """
 import argparse
 import json
@@ -17,7 +19,7 @@ import boto3
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from gameday import judge  # noqa: E402
+from gameday import agentspace, judge  # noqa: E402
 
 RESULTS = []
 
@@ -60,6 +62,17 @@ def main():
             names = ", ".join(f"{s.get('name')}={s.get('agentSpaceId')}" for s in spaces) or "none"
             raise RuntimeError(f"Agent Space {a.agent_space_id} not found in this account/Region. Found: {names}")
         return f"found '{match[0].get('name')}'"
+
+    def directed_actions():
+        try:
+            resp = session.client("devops-agent").get_agent_space(agentSpaceId=a.agent_space_id)
+        except Exception as e:  # noqa: BLE001 - an old SDK may not have the call; this check is advisory
+            raise Warning(f"couldn't read the Agent Space ({type(e).__name__}: {e}); "
+                          "check Configuration -> Agent Actions in the console")
+        status, detail = agentspace.preflight_verdict(resp)
+        if status != "PASS":
+            raise Warning(detail)
+        return detail
 
     def slr():
         try:
@@ -110,7 +123,8 @@ def main():
     check("Credentials and Region", identity)
     check("Local tools (cdk, node, Docker)", tools)
     check("Agent Space", agent_space)
-    check("DevOps Agent service-linked role", slr)
+    check("Directed actions off", directed_actions)
+    check("Ops Agent service-linked role (AWSServiceRoleForAIDevOps)", slr)
     check("FIS service-linked role", fis_slr)
     check("Webhook secret", secret)
     check("Judge model (forced tool call)", judge_call)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CDK app: sample workload + game-day runner for AWS DevOps Agent.
+"""CDK app: sample workload + game-day runner for AWS Ops Agent (formerly AWS DevOps Agent).
 
 Context values (cdk deploy -c key=value):
   agentSpaceId          required. The ID of your dedicated game-day Agent Space

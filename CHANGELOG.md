@@ -2,6 +2,59 @@
 
 Entries mention result files under `results/` from our November 2026 runs. Those files aren't in this repository.
 
+## v0.2.9 (5 December 2026)
+
+AWS DevOps Agent became AWS Ops Agent on 2 December 2026. AWS says existing Agent Spaces need no changes, and the
+names this sample uses kept their names (checked against the documentation on 5 December 2026): the `aidevops` IAM
+prefix and the `AWSServiceRoleForAIDevOps` service-linked role, `AIDevOpsAgentAccessPolicy` (v17 of 30 November still
+allows `fis:List*` and `cloudtrail:LookupEvents`), the `aws.aidevops` EventBridge source and its final detail-types,
+the `AWS/AIDevOps` metrics, the `aws devops-agent` CLI and the `/devopsagent/` User Guide URLs. So nothing had to
+change for the sample to keep working. This release renames the docs and adds checks for two launches that affect
+what a game day measures. **Not run live:** everything below is tested offline only, against the documented
+response shapes.
+
+### Added
+
+* **Pre-flight warns if directed actions are on** (`Directed actions off`). With directed mitigation plans, the agent
+  can carry out a plan's steps once directed actions are enabled in the Agent Space (`elevatedActionsEnabled`, off by
+  default) and someone approves each step. The game day grades plans as proposals, so keep them off. The check reads
+  `GetAgentSpace` and shows WARN, never FAIL, when they're on or the setting can't be read.
+* **The round's manifest records the Agent Space's settings** (`agent_space_settings`: whether directed actions are
+  on, and how many accounts have an elevated role registered, as a count so no role ARN or account ID is stored),
+  `asset_counts` by asset type, and `cold_round_check`. PlanRound's role gets `aidevops:GetAgentSpace` and
+  `aidevops:ListAssociations` on the Agent Space only. If either call fails, the manifest records the error and the
+  round runs.
+* **Cold-round check for every memory store** (`manifest.cold_round_check`, printed by `scripts/list_memories.py`;
+  `--cold-check` exits 1). Monitors and reflections stores must be off; an empty one that's on fails too, because its
+  learning task can write to it during the round. Tool-use, directive and custom stores that are on are listed for
+  review, and topology and dependency stores stay on. The agent now also keeps Grader and operator ratings as
+  memories, and you can import runbooks and postmortems into custom stores, so the monitors store is no longer the
+  only way an earlier round can reach a cold one. The cold/warm label is unchanged.
+* `tests/test_v029_ops_agent.py` (16 tests).
+
+### Changed
+
+* **README and DEPLOY.md use the new name**, with a note on what stayed the same, and link to the AWS Ops Agent
+  product and pricing pages. Observations and results are still described as November 2026, under the old name.
+* **Setup guidance for features that arrived after our runs** (DEPLOY Step 9, now 6 items): leave directed actions
+  off, and turn off automatic investigations from CloudWatch Omni alerts and Observations for the game-day resources,
+  or one fault can start a second investigation that no run owns. The README notes that classic CloudWatch alarms
+  still don't start investigations on their own, which is why the sample keeps the webhook.
+* **Cold-round and warm-round guidance** (README Scenarios, DEPLOY Step 12): switch off the reflections store and any
+  custom store as well as monitors; monitor memories expire 14 days after their last update, so run a warm round
+  within two weeks. DEPLOY Step 11 lists what to record in `manifest_notes` that the API doesn't show: Skills Catalog
+  skills and whether each is synced, managed-agent instructions, specialists such as Networking, and Constellations.
+* "About 19 minutes" for linked alarms now reads "triage's look-back window (typically 20 minutes; about 19 in our
+  runs)", as the service team described it.
+* Module and report titles say AWS Ops Agent (`attribution/report.py` and `docs/sample_report.md` change only in their
+  title). `policies/README.md` notes the managed policy kept its name.
+
+### Not done
+
+* Directed mitigation plans, Constellations, the Networking specialist and code change risk analysis aren't
+  exercised. The repository, folder and secret names (`devops-agent-gameday`, `gameday/devops-agent-webhook`) are
+  kept, so existing commands and links still work.
+
 ## v0.2.8 (23 November 2026)
 
 ### Fixed

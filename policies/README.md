@@ -1,7 +1,8 @@
 # Optional: hide FIS experiments from the agent
 
 The AWS managed policy `AIDevOpsAgentAccessPolicy` on the Agent Space role allows `fis:List*`
-and `cloudtrail:LookupEvents`. Attaching `deny_fis_reads.json` to the **game-day** Agent Space
+and `cloudtrail:LookupEvents`. AWS Ops Agent (formerly AWS DevOps Agent) kept the policy's name; its version of
+30 November 2026 (v17) still allows both. Attaching `deny_fis_reads.json` to the **game-day** Agent Space
 role stops the agent from listing or reading FIS experiments.
 
 CloudTrail still records `StartExperiment`, and blocking CloudTrail would break S4, which

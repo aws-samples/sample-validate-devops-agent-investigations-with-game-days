@@ -1,4 +1,4 @@
-"""Start a DevOps Agent investigation from a CloudWatch alarm through the generic (HMAC) webhook.
+"""Start an AWS Ops Agent (formerly DevOps Agent) investigation from a CloudWatch alarm through the generic (HMAC) webhook.
 
 CloudWatch alarms don't start investigations on their own. The documented pattern is a Lambda
 function that posts an HMAC-signed incident payload to the Agent Space's webhook URL (see the

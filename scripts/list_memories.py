@@ -5,6 +5,9 @@
 
 Use it before a round to confirm a cold start (no active monitor memory for any scenario), and after
 a round to see which memories the warm round will start with. Read-only.
+
+v0.2.9 ends with a cold-round check of every memory store (see manifest.cold_round_check). With --cold-check it
+exits 1 if a monitors or reflections store is still on.
 """
 import argparse
 import json
@@ -24,6 +27,8 @@ def main():
     ap.add_argument("--agent-space-id", required=True)
     ap.add_argument("--alarm-suffix", default="r1")
     ap.add_argument("--raw", action="store_true", help="print full metadata for every memory asset")
+    ap.add_argument("--cold-check", action="store_true",
+                    help="exit 1 unless every monitors and reflections memory store is off")
     a = ap.parse_args()
     agent = boto3.client("devops-agent")
     assets = manifest.list_all_assets(agent, a.agent_space_id)
@@ -42,6 +47,21 @@ def main():
         alarm = f"{s['symptom_alarm']}-{a.alarm_suffix}"
         label, evidence = manifest.classify(assets, s.get("monitor_memory") or [manifest.default_monitor_key(alarm)], alarm)
         print(f"  {s['id']:28s} {label:5s} {[e['assetId'] for e in evidence]}")
+    rows = manifest.cold_round_check(assets)
+    print("\nCold-round check (memory stores):")
+    for r in rows:
+        state = "on " if r["on"] else "off"
+        print(f"  {r['name'][:36]:36s} {r['kind']:13s} {state} {r['active_memories']:3d}/{r['memories']:<3d} active  "
+              f"{r['action']}{'' if r['ok'] else '  <- NOT OFF'}")
+    ready, switch_off, review = manifest.cold_round_ready(rows)
+    if ready:
+        print("Ready for a cold round: no monitors or reflections store is on.")
+    else:
+        print(f"Not ready for a cold round: switch off {', '.join(switch_off)}.")
+    if review:
+        print(f"Also check these stores for game-day lessons before a cold round: {', '.join(review)}.")
+    if a.cold_check and not ready:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

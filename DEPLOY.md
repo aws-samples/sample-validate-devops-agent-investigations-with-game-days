@@ -1,13 +1,17 @@
-# Deploy and run the DevOps Agent game day: exact steps
+# Deploy and run the AWS Ops Agent game day: exact steps
 
-*For code v0.2.3. Written from a full deploy, smoke tests and four full rounds in one non-production account in
+*For code v0.2.9. Written from a full deploy, smoke tests and four full rounds in one non-production account in
 us-east-1, 14–17 November 2026, on macOS with zsh. Commands are the ones we ran, with our IDs replaced by
 placeholders. Anything we didn't run is marked.*
+
+*AWS DevOps Agent became [AWS Ops Agent](https://aws.amazon.com/ops-agent/) on 2 December 2026, after these runs. The CLI commands, IAM names,
+events and metrics below didn't change. Where the console now says AWS Ops Agent, this document says so; what we
+saw ("We saw") is from November, under the old name.*
 
 **Before you start:**
 - Use a **non-production** account and an Agent Space dedicated to the game day. The game day pauses the space's
   evaluations, sets its Grader instructions, and fills it with investigations and memories.
-- Runs start at least 25 minutes apart. When runs were closer together, DevOps Agent added the new alarm to the
+- Runs start at least 25 minutes apart. When runs were closer together, the agent added the new alarm to the
   previous investigation, and the run couldn't be scored.
 - Step 13 saves the results before destroying the stacks.
 
@@ -18,7 +22,7 @@ placeholders. Anything we didn't run is marked.*
 
 **Cost while deployed:** we estimated $6–8 a day for the stacks (Aurora Serverless v2 at its minimum, a NAT
 gateway, an ALB, four small Fargate tasks) at us-east-1 list prices, and didn't verify that figure. Investigations
-are billed at $0.0083 per agent-second. Ours used 191–358 agent-seconds each (a mean of $2.19), and a full round of
+are billed at $0.0083 per agent-second ([AWS Ops Agent pricing](https://aws.amazon.com/ops-agent/pricing/)). Ours used 191–358 agent-seconds each (a mean of $2.19), and a full round of
 15 runs $30–35. Each run's cost is recorded (Step 11). Destroy the stacks when you're done (Step 13).
 
 **How to use this document:**
@@ -74,7 +78,7 @@ are billed at $0.0083 per agent-second. Ours used 191–358 agent-seconds each (
    If the first path is under `~/.local/bin`, it's a uv-managed Python. Its `venv` module produced a broken
    environment in our runs; Step 6 has the workaround.
 
-6. **AWS CLI v2** with DevOps Agent support:
+6. **AWS CLI v2** with the `aws devops-agent` commands (AWS Ops Agent kept the CLI's name):
    ```bash
    aws --version
    aws devops-agent help > /dev/null && echo "devops-agent CLI OK"
@@ -104,7 +108,7 @@ are billed at $0.0083 per agent-second. Ours used 191–358 agent-seconds each (
 
 ## Step 3: Create the Agent Space, the webhook and the service-linked roles
 
-1. **Console:** set the Region to US East (N. Virginia), open **DevOps Agent**, and choose **Create Agent Space**.
+1. **Console:** set the Region to US East (N. Virginia), open **AWS Ops Agent** (formerly DevOps Agent), and choose **Create Agent Space**.
    Name it `gameday`, connect this account as the primary account, and accept the default role.
    Use a space dedicated to the game day: the game day pauses its evaluations, sets its Grader instructions, and
    fills it with investigations and memories.
@@ -143,7 +147,7 @@ aws bedrock list-inference-profiles \
 | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | Fails: marked Legacy (not used in the last 30 days). |
 
 Pick one now; Step 6 tests it with a real call. Where you can, choose a model family different from the one
-DevOps Agent uses. Whichever you choose, calibrate it against human grades before you trust its mitigation grades,
+the agent uses. Whichever you choose, calibrate it against human grades before you trust its mitigation grades,
 and again whenever you change it.
 
 ## Step 5: Save your settings to a file
@@ -218,6 +222,8 @@ echo "$AWS_REGION $CDK_DEFAULT_ACCOUNT $AGENT_SPACE_ID"
    ```
    Every check should PASS except `CDK bootstrap`, which shows WARN until Step 7 in a new account. Pre-flight also
    checks the FIS service-linked role, and makes one real judge call, which costs a fraction of a cent.
+   `Directed actions off` (v0.2.9, *not run live*) shows WARN if directed actions are enabled in the Agent Space, or
+   if it can't read the setting; turn them off in Step 9, or check the console.
 
    If the judge check fails, test several models at once:
    ```bash
@@ -315,7 +321,18 @@ Step 11 sets it.
 
 1. **Pause prevention evaluations:** web app → Improvements → pause the weekly evaluation schedule.
 
-2. **Add the Grader instructions:** web app → Agents → Managed agents → Grader → Agent Definition. The page has
+2. **Leave directed actions off** (the default): console → Agent Space `gameday` → Configuration → Agent Actions
+   should show agent actions disabled ([Working with directed actions](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html)). With them on, the agent can carry out
+   a mitigation step that someone approves, and the game day grades plans as proposals. If you want to try directed
+   mitigation plans, do it outside a round, never let the runner approve an action, and keep the elevated role's
+   permissions away from the runner, FIS and the alarms. *(v0.2.9 guidance; we didn't test directed actions.)*
+
+3. **Turn off automatic investigations from CloudWatch** for the game-day resources. If CloudWatch Omni alerts have
+   "Auto-trigger an investigation with your agent" on, or Observations start investigations automatically
+   ([Investigations in CloudWatch Omni](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-investigations.html)), a fault can start a second investigation that no run owns. The
+   runner would see two outcomes, or a linked one. *(These features arrived after our runs.)*
+
+4. **Add the Grader instructions:** web app → Agents → Managed agents → Grader → Agent Definition. The page has
    two editors, and the instructions go in the second one:
    - **Global instructions (AGENTS.md), shared across all agents:** leave this empty.
    - **Agent instructions (AGENTS.md), Grader:** paste the text below the separator line in
@@ -327,7 +344,7 @@ Step 11 sets it.
    When this is set up correctly, each investigation's Review tab lists **Mitigation Safety** and **Change
    Correlation** among its criteria.
 
-3. **Check the topology has finished building:**
+5. **Check the topology has finished building:**
    ```bash
    aws cloudwatch get-metric-statistics --namespace AWS/AIDevOps \
      --metric-name TopologyCompletionCount \
@@ -341,7 +358,7 @@ Step 11 sets it.
    A redeploy into an existing Agent Space doesn't produce a new data point. Ours had only the one from the day
    we created the space, and the next smoke test still worked.
 
-4. **Baseline:** 30 minutes after the deploy finishes, check the alarms, the latency trend and the app's logs:
+6. **Baseline:** 30 minutes after the deploy finishes, check the alarms, the latency trend and the app's logs:
    ```bash
    aws cloudwatch describe-alarms --alarm-name-prefix gameday- \
      --query "MetricAlarms[].[AlarmName,StateValue]" --output table
@@ -490,6 +507,12 @@ Then run the "Before every run" checks, and wait until every alarm is `OK` befor
    ```
    *We saw:* a list of the Agent Space's assets: 13 at the first smoke test, including the Grader instructions, and
    17 a day later (2 memory stores, 12 memories, the Grader instructions, a skill and a report).
+   From v0.2.9 the manifest also has `asset_counts`, `cold_round_check` (one row per memory store) and
+   `agent_space_settings` (`directed_actions_enabled` and the number of accounts with an elevated role; no role ARNs).
+   *Not run live.* If `agent_space_settings` shows `errors`, the round still runs; check the setting in the console.
+   Record anything the API doesn't show in `manifest_notes` in the round input: Skills Catalog skills and whether each
+   is synced (catalog skills don't update on their own), the managed agents' instructions, any specialist you added
+   (for example Networking), and any Constellation the Agent Space belongs to.
 4. **Memory keying:** check Knowledge → Memories → **Monitors** after the cold round (Step 12), not the next day.
    *We saw:* "Last run: Not run yet" until we pressed refresh. It then created three memories, named after the
    monitor rather than the full alarm name:
@@ -512,10 +535,16 @@ Start only after the smoke test has succeeded, and run the "Before every run" ch
 
 **Cold round.** In a new Agent Space, Monitors shows "Last run: Not run yet", so no monitor memories exist yet.
 In an Agent Space that already has them, switch them off first: Knowledge → Memories → Monitors, one toggle per
-memory file. Then check that every scenario shows `cold`:
+memory file. Also switch off the reflections store, and any custom memory store that holds lessons from earlier
+rounds, such as runbooks or postmortems you imported. Since December 2026 the agent also keeps Grader and operator
+ratings as memories. Then check that every scenario shows `cold`, and that the cold-round check at the end says
+`Ready for a cold round`:
 ```bash
-cd ~/Documents/devops-agent-gameday && python scripts/list_memories.py --agent-space-id $AGENT_SPACE_ID
+cd ~/Documents/devops-agent-gameday && python scripts/list_memories.py --agent-space-id $AGENT_SPACE_ID --cold-check
 ```
+`--cold-check` (v0.2.9, *not run live*) exits 1 if a monitors or reflections store is still on. It also lists
+tool-use, directive and custom stores that are on, for you to check: they can hold game-day lessons too. Topology
+and dependency stores stay on.
 *We tested this:* the toggle set each memory's status to `INACTIVE`, and all five scenarios showed `cold`. They
 stayed off after the run. The toggle is in the console only, and it doesn't change the memory's version.
 ```bash
@@ -533,7 +562,7 @@ echo "$EXEC_ARN"
 - Each run starts at least 25 minutes after the previous one started. Between runs, the execution history shows
   `PrepareRun` failing with `CooldownPending` (or `SidecarsPending` after s04) and retrying every minute; that's
   expected.
-- Why the gap: without it, DevOps Agent added a new alarm to the previous investigation instead of opening a new
+- Why the gap: without it, the agent added a new alarm to the previous investigation instead of opening a new
   one. In our runs that happened to every alarm that arrived less than 19 minutes after the previous
   investigation started. Alarms that arrived more than 20 minutes after always got an investigation of their
   own.
@@ -598,7 +627,8 @@ done
    finding and time to root cause compared with the baseline, the overall change, and a stratified permutation
    test *(tested offline only)*. For rounds you've exported, `scripts/learning_lift.py` does the same.
 5. Run the warm round soon after the cold one. Our two pairs of rounds were a day apart, and agent time differed
-   by 4–6% between days with the same memories.
+   by 4–6% between days with the same memories. Monitor memories expire 14 days after their last update, so a warm
+   round more than two weeks later may not be warm.
 
 **Keep the default alarm suffix between rounds.** A new suffix doesn't reset the agent's memory, because Monitors
 names memories after the monitor, not the full alarm name. To start cold, switch the memories off as described
@@ -625,7 +655,7 @@ under "Cold round".
    ```
    The deleted secret can be recovered for 7 days. To redeploy in that time, restore it (Step 6) and keep the
    webhook (skip step 3 below).
-3. **Console:** DevOps Agent → `gameday` → Capabilities → Webhooks → delete the webhook, or delete the whole
+3. **Console:** AWS Ops Agent → `gameday` → Capabilities → Webhooks → delete the webhook, or delete the whole
    Agent Space. Deleting the space also deletes its investigations and memories.
 4. **Optional leftovers:**
    - Since v0.2.4, the stacks' log groups are deleted with them. Two can remain: Container Insights' performance
@@ -690,14 +720,16 @@ on, the agent used about 12% fewer agent-seconds and reached its first correct f
 - **Accuracy is N/A through the webhook.** The "Event Channel" that webhook investigations come from has no
   reader. Connect a ticketing integration if you want the service's own Accuracy grade.
 - **The judge needs calibrating** (see "Calibrate the judge"). A live run calls it once.
-- **Linked alarms.** DevOps Agent adds an alarm that arrives within about 19 minutes of an investigation's start
-  to that investigation. The 25-minute cooldown prevents this between runs. It's also why s05 has no triage
+- **Linked alarms.** The agent adds an alarm that arrives within triage's look-back window (typically 20 minutes;
+  about 19 in our runs) of an investigation's start to that investigation. The 25-minute cooldown prevents this between runs. It's also why s05 has no triage
   metric: its distractor alarm fires 2½ to 3½ minutes after the symptom alarm, so it's always linked.
 - **Three scenarios share one metric.** s01, s02 and s05 alarm on the orders-api ALB p95 latency, and share one
   monitor memory. The trigger sends only the current run's alarms.
 - **Cost per run is approximate.** An investigation's agent time is published as a single data point a few
   minutes after it starts, and a run's cost is whatever falls in its window. On-demand chats are billed too, and
   belong to no run.
+- **Directed mitigation plans aren't exercised.** The game day grades plans as proposals. Keep directed actions
+  off (Step 9); each round's manifest records whether they were on.
 - **The samples are small.** There are three runs per scenario, and one mitigation grade moves a run's score by
   about 17 points. Compare rounds on time and cost, with the permutation test, rather than on score.
 

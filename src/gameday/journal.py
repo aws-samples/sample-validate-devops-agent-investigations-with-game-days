@@ -1,4 +1,4 @@
-"""Reading the AWS DevOps Agent journal (ListJournalRecords)."""
+"""Reading the AWS Ops Agent (formerly AWS DevOps Agent) journal (ListJournalRecords)."""
 from __future__ import annotations
 
 import datetime as dt

@@ -1,4 +1,7 @@
-"""Parsing AWS DevOps Agent EventBridge events (source aws.aidevops)."""
+"""Parsing AWS Ops Agent (formerly AWS DevOps Agent) EventBridge events (source aws.aidevops, unchanged).
+
+The events reference now also lists Investigation Created, Priority Updated, In Progress and Pending Triage, and
+Mitigation events. The runner subscribes only to the final ones below, so the others never reach it."""
 from __future__ import annotations
 
 FINAL_DETAIL_TYPES = {

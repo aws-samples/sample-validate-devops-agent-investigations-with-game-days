@@ -133,12 +133,17 @@ class GameDayStack(Stack):
             scenario_bucket.grant_read(fns[name])
         archive.grant_write(fns["Score"])
 
-        # DevOps Agent read actions (IAM prefix aidevops). All five take the Agent Space as their resource.
+        # AWS Ops Agent (formerly DevOps Agent) read actions (IAM prefix aidevops, unchanged by the rename). All five take the Agent Space as their resource.
         agent_read = iam.PolicyStatement(resources=[arn("aidevops", f"agentspace/{agent_space_id}")], actions=[
             "aidevops:ListJournalRecords", "aidevops:GetBacklogTask", "aidevops:ListBacklogTasks",
             "aidevops:ListAssets", "aidevops:GetAssetContent"])
         for name in ("PlanRound", "PrepareRun", "Score"):
             fns[name].add_to_role_policy(agent_read)
+        # v0.2.9: the round's manifest records whether directed actions are on and how many accounts have an
+        # elevated role registered. Both actions take the Agent Space as their resource.
+        fns["PlanRound"].add_to_role_policy(iam.PolicyStatement(
+            resources=[arn("aidevops", f"agentspace/{agent_space_id}")],
+            actions=["aidevops:GetAgentSpace", "aidevops:ListAssociations"]))
         # The judge: an inference profile and the foundation models behind it, or a single foundation model.
         fns["Score"].add_to_role_policy(iam.PolicyStatement(actions=["bedrock:InvokeModel"],
                                                             resources=judge_model_arns(arn, judge_model_id)))
@@ -190,8 +195,9 @@ class GameDayStack(Stack):
         for name in ("FinishRun", "SummarizeRound"):  # GetMetricData has no resource type
             fns[name].add_to_role_policy(iam.PolicyStatement(actions=["cloudwatch:GetMetricData"], resources=["*"]))
 
-        # ---- Symptom alarm -> HMAC webhook -> DevOps Agent investigation.
-        # CloudWatch alarms don't start investigations by themselves. Create a generic webhook in the
+        # ---- Symptom alarm -> HMAC webhook -> AWS Ops Agent investigation.
+        # Classic CloudWatch alarms don't start investigations by themselves. (CloudWatch Omni alerts and
+        # Observations can, but the runner wouldn't know which run they belong to.) Create a generic webhook in the
         # Agent Space (Capabilities > Webhooks) and store {"url": ..., "secret": ...} in Secrets Manager.
         webhook_secret = secretsmanager.Secret.from_secret_name_v2(self, "WebhookSecret", webhook_secret_name)
         trigger = lambda_.Function(self, "AlarmTriggerFn", runtime=lambda_.Runtime.PYTHON_3_12, code=code,
@@ -229,7 +235,7 @@ class GameDayStack(Stack):
             detail={"stateMachineArn": [machine.state_machine_arn], "status": ["ABORTED", "FAILED", "TIMED_OUT"]}),
             targets=[targets.LambdaFunction(fns["CleanupRun"], retry_attempts=4)])
 
-        # ---- DevOps Agent lifecycle events -> listener
+        # ---- AWS Ops Agent lifecycle events (source aws.aidevops) -> listener
         events.Rule(self, "InvestigationOutcomes", event_pattern=events.EventPattern(
             source=["aws.aidevops"], detail_type=FINAL_EVENTS,
             detail={"metadata": {"agent_space_id": [agent_space_id]}}),

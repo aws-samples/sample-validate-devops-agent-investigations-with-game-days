@@ -21,7 +21,7 @@ def build(rows: list[dict], label: str = "synthetic example, not measured result
     mix = pipeline.incident_mix(rows)
     mitig = pipeline.mitigation_summary(rows)
     rep = pipeline.repeat_summary(rows)
-    lines = [f"# Quarterly DevOps Agent impact report ({label})", "",
+    lines = [f"# Quarterly AWS Ops Agent impact report ({label})", "",
              "| Measure | Value |", "|---|---|",
              f"| Incidents (after period, closed) | n = {cov['incidents_after']} |",
              f"| Investigation coverage | {cov['investigation_coverage']:.0%} |",
