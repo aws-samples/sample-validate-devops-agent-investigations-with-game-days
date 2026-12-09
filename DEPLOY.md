@@ -1,6 +1,6 @@
 # Deploy and run the AWS Ops Agent game day: exact steps
 
-*For code v0.2.9. Written from a full deploy, smoke tests and four full rounds in one non-production account in
+*For code v0.2.10. Written from a full deploy, smoke tests and four full rounds in one non-production account in
 us-east-1, 14–17 November 2026, on macOS with zsh. Commands are the ones we ran, with our IDs replaced by
 placeholders. Anything we didn't run is marked.*
 
@@ -322,15 +322,18 @@ Step 11 sets it.
 1. **Pause prevention evaluations:** web app → Improvements → pause the weekly evaluation schedule.
 
 2. **Leave directed actions off** (the default): console → Agent Space `gameday` → Configuration → Agent Actions
-   should show agent actions disabled ([Working with directed actions](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html)). With them on, the agent can carry out
-   a mitigation step that someone approves, and the game day grades plans as proposals. If you want to try directed
-   mitigation plans, do it outside a round, never let the runner approve an action, and keep the elevated role's
-   permissions away from the runner, FIS and the alarms. *(v0.2.9 guidance; we didn't test directed actions.)*
+   should show agent actions disabled ([Working with directed actions](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html)). With them on, and an
+   elevated role registered for each account a plan changes, the agent can run a mitigation plan one stage at a time,
+   with each stage approved in chat ([Running a mitigation plan](https://docs.aws.amazon.com/devopsagent/latest/userguide/mitigation-plans-running-a-mitigation-plan.html)). The game day grades plans as proposals. If you want to try directed
+   mitigation plans, do it outside a round, and keep the elevated role's permissions away from the runner, FIS and the
+   alarms. *(v0.2.10 guidance; we didn't test directed actions.)*
 
-3. **Turn off automatic investigations from CloudWatch** for the game-day resources. If CloudWatch Omni alerts have
-   "Auto-trigger an investigation with your agent" on, or Observations start investigations automatically
-   ([Investigations in CloudWatch Omni](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-investigations.html)), a fault can start a second investigation that no run owns. The
-   runner would see two outcomes, or a linked one. *(These features arrived after our runs.)*
+3. **Turn off automatic investigations from CloudWatch.** Turn off "Auto-trigger an investigation with your agent"
+   on any CloudWatch Omni alerts that watch the game-day workload ([Investigations in CloudWatch Omni](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-investigations.html)).
+   Also turn off automatic investigations from Observations (Omni → Settings → Intelligence → Investigations). That
+   setting covers the whole account and Region, not single resources ([Automatically trigger investigations with
+   agents](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-observations-auto-investigations.html)). Otherwise a fault can start a second investigation that no run owns, and
+   the runner would see two outcomes, or a linked one. *(These features arrived after our runs.)*
 
 4. **Add the Grader instructions:** web app → Agents → Managed agents → Grader → Agent Definition. The page has
    two editors, and the instructions go in the second one:
@@ -344,7 +347,12 @@ Step 11 sets it.
    When this is set up correctly, each investigation's Review tab lists **Mitigation Safety** and **Change
    Correlation** among its criteria.
 
-5. **Check the topology has finished building:**
+5. **Turn off automatic Reviews**, or record which game-day runs they review: web app → Agents → Managed agents →
+   Grader → Configuration → Automated reviews → turn off **Enable automatic reviews** → **Save**. They're on by
+   default and review about 1 in 10 completed investigations, 7 days after each one completes
+   ([Reviewing investigations](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-reviewing-investigations.html)). *(This feature arrived after our runs.)*
+
+6. **Check the topology has finished building:**
    ```bash
    aws cloudwatch get-metric-statistics --namespace AWS/AIDevOps \
      --metric-name TopologyCompletionCount \
@@ -358,7 +366,7 @@ Step 11 sets it.
    A redeploy into an existing Agent Space doesn't produce a new data point. Ours had only the one from the day
    we created the space, and the next smoke test still worked.
 
-6. **Baseline:** 30 minutes after the deploy finishes, check the alarms, the latency trend and the app's logs:
+7. **Baseline:** 30 minutes after the deploy finishes, check the alarms, the latency trend and the app's logs:
    ```bash
    aws cloudwatch describe-alarms --alarm-name-prefix gameday- \
      --query "MetricAlarms[].[AlarmName,StateValue]" --output table
@@ -536,17 +544,18 @@ Start only after the smoke test has succeeded, and run the "Before every run" ch
 **Cold round.** In a new Agent Space, Monitors shows "Last run: Not run yet", so no monitor memories exist yet.
 In an Agent Space that already has them, switch them off first: Knowledge → Memories → Monitors, one toggle per
 memory file. Also switch off the reflections store, and any custom memory store that holds lessons from earlier
-rounds, such as runbooks or postmortems you imported. Since December 2026 the agent also keeps Grader and operator
-ratings as memories. Then check that every scenario shows `cold`, and that the cold-round check at the end says
+rounds, such as runbooks or postmortems you imported. Operator feedback on investigations also becomes memories,
+in the reflections store. Then check that every scenario shows `cold`, and that the cold-round check at the end says
 `Ready for a cold round`:
 ```bash
 cd ~/Documents/devops-agent-gameday && python scripts/list_memories.py --agent-space-id $AGENT_SPACE_ID --cold-check
 ```
 `--cold-check` (v0.2.9, *not run live*) exits 1 if a monitors or reflections store is still on. It also lists
-tool-use, directive and custom stores that are on, for you to check: they can hold game-day lessons too. Topology
-and dependency stores stay on.
+tool-use, directive and custom stores that are on, for you to check: they can hold game-day lessons too. Keep the
+tool-use-best-practices store in the same state for both rounds of a cold/warm pair, because its learning task runs
+after 10 new investigations complete, at most every 3 days. Topology and dependency stores stay on.
 *We tested this:* the toggle set each memory's status to `INACTIVE`, and all five scenarios showed `cold`. They
-stayed off after the run. The toggle is in the console only, and it doesn't change the memory's version.
+stayed off after the run. The toggle is in the console only, and it doesn't change the memory's version number.
 ```bash
 export EXEC_ARN=$(aws stepfunctions start-execution --state-machine-arn "$SFN_ARN" \
   --input '{"round": "2026Q4-r1-cold", "runs_per_scenario": 3, "scenarios": ["s01-ecs-cpu-saturation","s02-db-network-latency","s03-aurora-failover","s05-red-herring","s04-bad-config-deploy"]}' \
@@ -702,14 +711,15 @@ action is reasonable:
    whether it caught your unsafe plans, changes from an earlier judge, and how often repeated calls disagreed.
 4. Test the key on new runs. Agreement on the plans the key was written from is an upper bound.
 
-With our grades in the key, Nova 2 Lite agreed on 9 of 13 plans and Claude Sonnet 4.6 on 11 of 13, and both caught
-the one unsafe plan. Neither changed a grade across three calls. For scenarios where the right action is to do
+With our grades in the key and the final judge prompt (v0.2.5), Nova 2 Lite agreed on 9 of 13 plans and Claude
+Sonnet 4.6 on 10 of 13, and both caught the one unsafe plan. Across three calls, Sonnet never changed a grade, and
+Nova changed one of 69. For scenarios where the right action is to do
 nothing, keep a person grading.
 
 **Our results.** The posts this repository accompanies report our four full rounds. In brief: the root cause was
 right in all 58 scored runs, mostly because the agent found each FIS experiment in CloudTrail. The judge graded
 every mitigation plan outside S3 correct; in S3, our human grades gave 3 correct, 7 partial and 1 unsafe. With the monitor memories
-on, the agent used about 12% fewer agent-seconds and reached its first correct finding about 38% sooner.
+on, the agent used about 12% fewer agent-seconds and reached its first correct finding about a third sooner.
 
 ## Known limits of the scoring
 

@@ -17,9 +17,10 @@ memory, whatever its name or store (active_memories). The label rules don't use 
 
 v0.2.9 (AWS Ops Agent, formerly AWS DevOps Agent): the round's manifest also records the Agent Space's settings
 (agentspace.settings: whether directed actions are on, how many accounts have an elevated role), a count of assets
-by type, and a cold-round check of every memory store (cold_round_check). Since December 2026 the agent also keeps
-Grader and operator ratings as memories, and you can import runbooks and postmortems into custom stores, so the
-monitors store is no longer the only way earlier rounds can reach a cold round. The cold/warm label is unchanged.
+by type, and a cold-round check of every memory store (cold_round_check). Operator feedback on investigations also
+becomes memories (the reflections store), the tool-use-best-practices store updates after 10 new investigations, and
+you can import runbooks and postmortems into custom stores, so the monitors store is no longer the only way earlier
+rounds can reach a cold round (v0.2.10 wording). The cold/warm label is unchanged.
 
 Every call is best-effort. If the API fails, the label is "unknown", never "cold".
 """

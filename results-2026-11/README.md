@@ -47,13 +47,29 @@ python scripts/learning_lift.py --runs results-2026-11/rescore-v0.2.2-human.json
 
 | Number in the posts | Where it comes from |
 |---|---|
-| Judge agreement with the human grades: 5 of 13 (original judge), 9 of 13 (Nova 2 Lite), 11 of 13 (Claude Sonnet 4.6) | `judge_agreement.py`, first command |
+| Judge agreement with the human grades, v0.2.2 judge prompt: 5 of 13 (original judge), 9 of 13 (Nova 2 Lite), 11 of 13 (Claude Sonnet 4.6) | `judge_agreement.py`, first command |
 | Agent-seconds −12.3% and first correct finding −42% with memory, round 1 | `learning_lift.py`, second command |
 | The same for round 2: −11.1% and −30% | the second command with `--baseline 2026Q4-r2-cold --current 2026Q4-r2-warm` |
 | Root cause right in 58 of 58 scored runs; mitigation 50 correct, 7 partial, 1 unsafe | `rescore-v0.2.2-human.json` (runs with status `SCORED` in the four rounds) |
 
-The pooled figures across both rounds were computed from `timing-split-58-runs.csv` outside the repository's
-scripts.
+The posts quote the judges with the final prompt (v0.2.5): Nova 2 Lite still agreed on 9 of 13 and Claude Sonnet 4.6
+on 10 of 13 (`CHANGELOG.md`, v0.2.4 and v0.2.5). Those re-judge files weren't masked for this bundle, so they aren't
+included; the files here reproduce the v0.2.2 prompt's results.
+
+Part 1's "Both pairs" column, from v0.2.10:
+
+```bash
+python scripts/pooled_lift.py --timings results-2026-11/timing-split-58-runs.csv
+```
+
+It treats each pair of rounds and scenario as its own group (10 groups), reports the same statistic as
+`learning_lift.py` (the geometric mean of the warm median divided by the cold median), and gives a 95% percentile
+bootstrap interval from 20,000 resamples of runs within each group (seed 1): agent-seconds −11.7% (−17.3% to −6.6%),
+lower in 9 of 10 groups; first correct finding from the investigation's start −36.3% (−49.3% to −23.6%), 10 of 10;
+detection −0.1% (−5.8% to +13.0%), 4 of 10. It also prints each pair's figure, which matches `learning_lift.py`.
+Until v0.2.9 this column was computed outside the repository's scripts with a different statistic: the ratio of each
+group's geometric means instead of its medians, which reproduces the old figures (−12.3%, −38%, +3.4%). That is why
+it didn't match the per-pair columns.
 
 ## Limits
 

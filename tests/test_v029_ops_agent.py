@@ -164,7 +164,7 @@ class StackAndDocsTest(unittest.TestCase):
     def test_deploy_step_9_items_are_numbered_in_order(self):
         deploy = self.read("DEPLOY.md")
         step9 = deploy[deploy.index("## Step 9"):deploy.index("## Step 10")]
-        self.assertEqual([int(n) for n in re.findall(r"^(\d+)\. \*\*", step9, re.M)], [1, 2, 3, 4, 5, 6])
+        self.assertEqual([int(n) for n in re.findall(r"^(\d+)\. \*\*", step9, re.M)], [1, 2, 3, 4, 5, 6, 7])
 
 
 if __name__ == "__main__":

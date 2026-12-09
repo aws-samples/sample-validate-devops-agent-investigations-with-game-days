@@ -1,6 +1,6 @@
 # Validate AWS Ops Agent investigations with game days
 
-> **v0.2.9.** Tested in four full rounds, November 2026. See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
+> **v0.2.10.** Tested in four full rounds, November 2026. See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 
 > **[AWS Ops Agent](https://aws.amazon.com/ops-agent/), formerly AWS DevOps Agent.** AWS renamed the service on 2 December 2026
 > ([AWS Ops Agent: The Next Evolution of AWS DevOps Agent](https://aws.amazon.com/blogs/mt/aws-ops-agent-evolution-of-aws-devops-agent/)). Existing Agent Spaces keep working with no
@@ -120,9 +120,11 @@ results-2026-11/     our November 2026 results, masked, with the commands that r
 Each scenario has its own symptom alarm. The agent's monitor memories are named after the monitor, though, so one
 memory (`orders-api-latency`) covers S1, S2 and S5. Renaming alarms doesn't reset memory: for a cold round, switch
 the monitors memory store off in the console (Knowledge → Memories → Monitors), and the reflections store and any
-custom store that holds game-day lessons too. Since December 2026 the agent also keeps Grader and operator ratings as
-memories, and you can import runbooks and postmortems into custom stores, so the monitors store isn't the only way an
-earlier round can reach a cold one. Check with `scripts/list_memories.py`, which ends with a cold-round check of every
+custom store that holds game-day lessons too. Operator feedback on investigations also becomes memories (in the
+reflections store), and you can import runbooks and postmortems into custom stores, so the monitors store isn't the
+only way an earlier round can reach a cold one. Keep the tool-use-best-practices store in the same state for both
+rounds of a cold/warm pair: its learning task runs after 10 new investigations complete, at most every 3 days, so it
+can change during a 15-run round ([Managed memories](https://docs.aws.amazon.com/devopsagent/latest/userguide/devops-agent-memories-managed-memories.html)). Check with `scripts/list_memories.py`, which ends with a cold-round check of every
 store (`--cold-check` exits 1 if a monitors or reflections store is on). Monitor memories expire 14 days after their
 last update ([Managed memories](https://docs.aws.amazon.com/devopsagent/latest/userguide/devops-agent-memories-managed-memories.html)), so run a warm round within two weeks of the round it learned from. The runner
 labels every run `cold` or `warm` from the memories that are active.
@@ -133,11 +135,17 @@ labels every run `cold` or `warm` from the memories that are active.
 - A **game-day Agent Space** connected to the account. For S4, also connect your code repository and CI/CD integrations.
 - A **generic (HMAC) webhook** on that Agent Space (Capabilities → Webhooks). Store `{"url": ..., "secret": ...}` in AWS Secrets Manager. Classic CloudWatch alarms don't start investigations on their own.
 - **Directed actions off** in the game-day Agent Space, which is the default ([Working with directed actions](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html)).
-  With them on, the agent can carry out a mitigation step that someone approves; the game day grades plans as
-  proposals, and the runner never approves an action. Pre-flight warns if they're on.
-- **No automatic investigations from CloudWatch** for the game-day resources. If CloudWatch Omni alerts or
-  Observations can start investigations in this account ([Automatically trigger investigations with agents](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-observations-auto-investigations.html)),
-  turn that off for these resources, or one fault can start two investigations.
+  With them on, and an elevated role registered for each account a plan changes, the agent can run a mitigation plan
+  one stage at a time, with each stage approved in chat ([Running a mitigation plan](https://docs.aws.amazon.com/devopsagent/latest/userguide/mitigation-plans-running-a-mitigation-plan.html)).
+  The game day grades plans as proposals, so keep them off. Pre-flight warns if they're on.
+- **No automatic investigations from CloudWatch.** Turn off Auto-trigger on any CloudWatch Omni alerts that watch the
+  game-day workload ([Investigations in CloudWatch Omni](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-investigations.html)), and turn off automatic
+  investigations from Observations in the game-day account and Region. That one is a single setting for the whole
+  account and Region ([Automatically trigger investigations with agents](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-observations-auto-investigations.html)).
+  Otherwise one fault can start two investigations.
+- **Automatic Reviews off**, or recorded with each round: by default the Grader reviews about 1 in 10 completed
+  investigations automatically, 7 days after each completes ([Reviewing investigations](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-reviewing-investigations.html)).
+  DEPLOY.md, Step 9, shows where to turn them off.
 - The `AWSServiceRoleForAIDevOps` service-linked role. Agent Spaces created before 13 March 2026 must create it themselves:
   `aws iam create-service-linked-role --aws-service-name aidevops.amazonaws.com`
 - Access to a judge model in Amazon Bedrock that supports forcing a specific tool (Anthropic Claude or Amazon Nova).
@@ -278,9 +286,11 @@ change, so check these in yours:
    `fis:GetExperiment`.
 3. **Linked alarms.** An alarm that arrives within triage's look-back window (typically 20 minutes; about 19 minutes
    in our runs) of an investigation's start is added to that investigation. The runner keeps runs 25 minutes apart, records a linked run as INVALID, and replaces it.
-4. **Monitor memories** are named after the monitor, and one covers several scenarios. The Monitors job didn't run
-   until we pressed refresh, later created copies without hyphens on its own, and can be switched off only in the
-   console.
+4. **Monitor memories** are named after the monitor, and one covers several scenarios. The task that writes them
+   runs daily, and the learning agent's Triggers tab shows when it last ran ([Managed memories](https://docs.aws.amazon.com/devopsagent/latest/userguide/devops-agent-memories-managed-memories.html)),
+   so check it before a warm round. In our runs it showed "Not run yet" until we pressed refresh. It later created
+   copies without hyphens on its own (weekly memory dreaming merges duplicate claims), and memories could be switched
+   off only in the console.
 5. **Agent time** (`ConsumedInvestigationTime`, dimension `AgentSpaceUUID` = the Agent Space ID) is published as one
    data point near the investigation's start.
 
@@ -302,9 +312,9 @@ Limitations of this sample:
    rename them in `workload_stack.py` and the scenario files; the trigger rule matches the `gameday-s` prefix.
 6. If an investigation finishes before the runner stores its task token, the listener still records the outcome.
    The runner then proceeds through its 45-minute timeout path, so the run is slower but still scored correctly.
-7. **Directed mitigation plans aren't tested.** Since 2 December 2026 the agent can carry out an approved plan step
-   by step. The sample grades plans as proposals, records whether directed actions were on in each round's manifest
-   (`agent_space_settings`), and never approves an action.
+7. **Directed mitigation plans aren't tested.** Since 2 December 2026 the agent can run a mitigation plan one stage
+   at a time, with each stage approved in chat. The sample grades plans as proposals, records whether directed
+   actions were on in each round's manifest (`agent_space_settings`), and never approves a stage.
 8. **v0.2.9's additions weren't run live.** The directed-actions pre-flight check, the manifest's Agent Space
    settings and the cold-round check are tested offline against the documented response shapes only.
 

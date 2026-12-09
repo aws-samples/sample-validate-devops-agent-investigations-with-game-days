@@ -2,9 +2,10 @@
 
 AWS DevOps Agent became AWS Ops Agent on 2 December 2026. The API, the `aidevops` IAM prefix and the
 `aws.aidevops` events kept their names. One launch matters for a game day: with directed mitigation plans, the
-agent can carry out a plan's steps once directed actions are enabled on the Agent Space (the
-`elevatedActionsEnabled` preference, off by default) and an operator approves each step. A game day grades plans as
-proposals, so keep directed actions off in the game-day Agent Space. The runner never approves an action.
+agent can run a mitigation plan one stage at a time once directed actions are enabled on the Agent Space (the
+`elevatedActionsEnabled` preference, off by default), an elevated role is registered for each account the plan
+changes, and an operator approves each stage in chat. A game day grades plans as proposals, so keep directed actions
+off in the game-day Agent Space. The runner never approves a stage.
 
 Every call is best-effort: the response shapes below are from the documentation, not from a live run, so values are
 looked up wherever they appear in the response, and anything unreadable is recorded as None with the error.
@@ -91,8 +92,8 @@ def preflight_verdict(agent_space_response) -> tuple[str, str]:
     if state is False:
         return "PASS", "off (elevatedActionsEnabled is false or unset)"
     if state is True:
-        return "WARN", ("directed actions are ON in this Agent Space, so the agent can carry out a mitigation step "
-                        "that someone approves during a run. Turn them off for the game day: Configuration -> Agent "
+        return "WARN", ("directed actions are ON in this Agent Space, so the agent can run the stages of a "
+                        "mitigation plan that someone approves in chat during a run. Turn them off for the game day: Configuration -> Agent "
                         "Actions in the console. With the CLI, update-agent-space --preferences replaces the whole "
                         "preference set, so pass every preference you want to keep.")
     return "WARN", "couldn't read the elevatedActionsEnabled preference; check Configuration -> Agent Actions"

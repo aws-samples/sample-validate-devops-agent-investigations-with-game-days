@@ -2,6 +2,50 @@
 
 Entries mention result files under `results/` from our November 2026 runs. Those files aren't in this repository.
 
+## v0.2.10 (9 December 2026)
+
+Corrections from the AWS Ops Agent team's second review of the blog drafts, checked against the AWS Ops Agent User
+Guide (Reviewing investigations, Running a mitigation plan, Managed agents, Managed memories) and the CloudWatch User
+Guide (Automatically trigger investigations with agents) on 9 December 2026. Documentation, comments, a warning
+message, Figure 1 and one new offline script; the runner's behaviour doesn't change. **241 tests** (234 + 7).
+
+### Fixed
+
+* **Directed mitigation plans run one stage at a time.** v0.2.9's README, DEPLOY.md, `gameday/agentspace.py` and the
+  pre-flight warning said the agent carries out a plan step by step once someone approves each step. A plan runs one
+  stage at a time, each stage is approved in chat, and each account the plan changes needs a registered elevated role.
+* **Observations can't be turned off per resource.** Automatic investigations from Observations are one setting per
+  account and Region. README and DEPLOY Step 9 now say to turn off Auto-trigger on the Omni alerts that watch the
+  game-day workload, and automatic investigations from Observations in the game-day account and Region. v0.2.9 said
+  to turn both off "for the game-day resources".
+* **Operator feedback becomes memories, not Grader ratings.** v0.2.9's README, DEPLOY Step 12 and
+  `gameday/manifest.py` said Grader and operator ratings are kept as memories. Managed memories describes operator
+  feedback becoming memories (reflections). The launch blog's wording had suggested both.
+* **Judge agreement in DEPLOY.md.** "Calibrate the judge" still gave v0.2.2's figures (Claude Sonnet 4.6 11 of 13,
+  no grade changed). With the final prompt (v0.2.5) Sonnet agreed on 10 of 13 and Nova 2 Lite on 9 of 13, and Nova
+  changed one grade of 69 across three calls. `results-2026-11/README.md` now says its files reproduce the v0.2.2
+  prompt's results, and what the posts quote. "About 38% sooner" in "Our results" now reads "about a third sooner".
+* **Figure 1** (`docs/architecture.png`) was still the 17 November version: it showed the old name, fewer lifecycle
+  events, and "Isolated memory; evaluations paused", which contradicts the warm rounds. It now matches Part 1:
+  AWS Ops Agent, and "Dedicated space; evaluations paused; directed actions off".
+
+### Added
+
+* **`scripts/pooled_lift.py`**: Part 1's "Both pairs" learning-lift column, reproducible from
+  `results-2026-11/timing-split-58-runs.csv`. Each pair of rounds and scenario is its own group, the statistic is the
+  one `learning_lift.py` reports (`gameday.lift.compare`), and the 95% interval is a percentile bootstrap within each
+  group (20,000 resamples, seed 1). It prints each pair's figure too, which matches `learning_lift.py`. Before, the
+  column was computed outside the repository with a different statistic; see `results-2026-11/README.md`.
+  `tests/test_pooled_lift.py` (7 tests) checks the per-pair and pooled figures against Part 1.
+* **DEPLOY Step 9, item 5: turn off automatic Reviews** (Grader → Configuration → Automated reviews), or record which
+  runs they reviewed. They're on by default and review about 1 in 10 completed investigations, 7 days after each
+  completes. Step 9 now has 7 items; `tests/test_v029_ops_agent.py` checks the numbering.
+* **Tool-use store guidance** (README Scenarios, DEPLOY Step 12): keep the tool-use-best-practices store in the same
+  state for both rounds of a cold/warm pair, because its learning task runs after 10 new investigations, at most every
+  3 days. In our round 2 its three memories were off at the start of both rounds.
+* README "What we observed" item 4: the learning agent's Triggers tab shows when the monitor task last ran; weekly
+  memory dreaming merges duplicate claims. DEPLOY Step 12 says "version number" where it said "version".
+
 ## v0.2.9 (5 December 2026)
 
 AWS DevOps Agent became AWS Ops Agent on 2 December 2026. AWS says existing Agent Spaces need no changes, and the
